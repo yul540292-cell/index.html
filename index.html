@@ -1,0 +1,3178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>🎨 风格图鉴</title>
+    <style>
+        /* ===== 主题变量 ===== */
+        :root,
+        [data-theme="milktea"] {
+            --bg: #f5efe6;
+            --bg2: #ece0d1;
+            --card: #fffdf9;
+            --ink: #6b5844;
+            --ink-soft: #9c8974;
+            --accent: #c8a97e;
+            --accent-deep: #a8865c;
+            --badge-bg: #f0e4d4;
+            --star: #e0a96d;
+            --line: #e3d5c3;
+            --shadow: rgba(150, 120, 90, 0.12);
+            --radius: 16px;
+        }
+        [data-theme="mint"] {
+            --bg: #eaf5ef;
+            --bg2: #d9ece1;
+            --card: #fbfffc;
+            --ink: #3d6653;
+            --ink-soft: #7ba793;
+            --accent: #7fc4a0;
+            --accent-deep: #5aa681;
+            --badge-bg: #dcefe4;
+            --star: #5cc9a0;
+            --line: #cde6d8;
+            --shadow: rgba(80, 150, 120, 0.12);
+            --radius: 16px;
+        }
+        [data-theme="sakura"] {
+            --bg: #fcedf1;
+            --bg2: #f8dce4;
+            --card: #fffbfc;
+            --ink: #8a5266;
+            --ink-soft: #c795a8;
+            --accent: #e79ab5;
+            --accent-deep: #d27698;
+            --badge-bg: #fbe1e9;
+            --star: #f18db3;
+            --line: #f4d3de;
+            --shadow: rgba(200, 120, 150, 0.12);
+            --radius: 16px;
+        }
+        [data-theme="night"] {
+            --bg: #232338;
+            --bg2: #2d2d48;
+            --card: #303050;
+            --ink: #e4e2f0;
+            --ink-soft: #a9a6c9;
+            --accent: #8b7fd6;
+            --accent-deep: #a99bf0;
+            --badge-bg: #3a3a5c;
+            --star: #b8a6ff;
+            --line: #45456b;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --radius: 16px;
+        }
+        [data-theme="sage"] {
+            --bg: #e9ede5;
+            --bg2: #dae0d2;
+            --card: #fafbf7;
+            --ink: #5a6650;
+            --ink-soft: #93a086;
+            --accent: #9caf88;
+            --accent-deep: #7d9268;
+            --badge-bg: #e0e6d6;
+            --star: #a3b884;
+            --line: #d5ddc9;
+            --shadow: rgba(110, 130, 90, 0.12);
+            --radius: 16px;
+        }
+        [data-theme="hazeblue"] {
+            --bg: #e6edf2;
+            --bg2: #d4e0e9;
+            --card: #f9fcff;
+            --ink: #4a5d6e;
+            --ink-soft: #8598a8;
+            --accent: #89a8c2;
+            --accent-deep: #6789a6;
+            --badge-bg: #dae6ee;
+            --star: #7ba6cc;
+            --line: #cfdde7;
+            --shadow: rgba(90, 120, 150, 0.12);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            padding-bottom: 150px;
+            transition: background .4s, color .4s;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-decor span {
+            position: absolute;
+            color: var(--line);
+            opacity: 0.20;
+            font-size: 120px;
+            user-select: none;
+        }
+        .bg-decor .star1 {
+            top: 3%;
+            left: -20px;
+            transform: rotate(-15deg);
+            font-size: 140px;
+        }
+        .bg-decor .star2 {
+            bottom: 15%;
+            right: -30px;
+            transform: rotate(25deg);
+            font-size: 180px;
+        }
+        .bg-decor .moon1 {
+            top: 20%;
+            right: -10px;
+            font-size: 100px;
+            transform: rotate(20deg);
+            opacity: 0.12;
+        }
+        .bg-decor .moon2 {
+            bottom: 8%;
+            left: 5%;
+            font-size: 80px;
+            opacity: 0.12;
+            transform: rotate(-10deg);
+        }
+
+        .app {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 16px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 16px 0 6px;
+        }
+        .header h1 {
+            font-size: 24px;
+            color: var(--accent-deep);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .header h1 span {
+            display: inline-block;
+        }
+        .header p {
+            font-size: 12px;
+            color: var(--ink-soft);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+            border-top: 1px dashed var(--line);
+            padding-top: 6px;
+        }
+
+        .theme-bar {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 4px 0 2px;
+            justify-content: center;
+            flex-wrap: nowrap;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .theme-bar::-webkit-scrollbar {
+            display: none;
+        }
+        .theme-dot {
+            flex: 0 0 auto;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--card);
+            box-shadow: 0 1px 6px var(--shadow);
+            cursor: pointer;
+            position: relative;
+            transition: transform .2s, border-color .2s;
+        }
+        .theme-dot.active {
+            transform: scale(1.12);
+            border-color: var(--accent-deep);
+        }
+        .theme-dot span {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 7px;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 8px 0 10px;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 10px;
+        }
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 5px 12px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card);
+            color: var(--ink-soft);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .tab-btn:active {
+            transform: scale(0.94);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 0 0 6px;
+        }
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+        .search-box .icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-soft);
+            font-size: 14px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px 8px 32px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--card);
+            color: var(--ink);
+            font-size: 13px;
+            outline: none;
+            transition: border .2s;
+        }
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+        .random-btn {
+            flex: 0 0 auto;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+        .random-btn:active {
+            transform: scale(0.90);
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 4px 0 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .sub-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        .sub-btn {
+            flex: 0 0 auto;
+            padding: 3px 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--ink-soft);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .sub-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .sub-btn:active {
+            transform: scale(0.94);
+        }
+
+        .count-tip {
+            text-align: center;
+            font-size: 11px;
+            color: var(--ink-soft);
+            padding: 2px 0 8px;
+            border-bottom: 1px dashed var(--line);
+            margin-bottom: 10px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--ink-soft);
+            padding: 8px 0 4px;
+            border-top: 1px dashed var(--line);
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .stats-bar strong {
+            color: var(--accent-deep);
+        }
+        .stats-bar .export-btn {
+            background: var(--bg2);
+            border: none;
+            border-radius: 12px;
+            padding: 2px 12px;
+            font-size: 11px;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: .2s;
+        }
+        .stats-bar .export-btn:active {
+            transform: scale(0.94);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn .3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0.3;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 420px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius);
+            padding: 12px 10px 10px;
+            position: relative;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: transform .15s, border-color .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+        .card:active {
+            transform: scale(0.98);
+        }
+        .card.selected {
+            border-color: var(--accent-deep);
+            box-shadow: 0 0 0 3px rgba(168, 134, 92, 0.15), 0 2px 10px var(--shadow);
+        }
+
+        /* ===== 风格卡片 ===== */
+        .style-card .sname {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+        .style-card .sname .tag {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 400;
+            color: var(--accent-deep);
+            background: var(--badge-bg);
+            padding: 1px 8px;
+            border-radius: 10px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        .style-card .sname .tag.user {
+            background: var(--accent);
+            color: #fff;
+        }
+        .style-card .scolors {
+            display: flex;
+            gap: 5px;
+            margin: 4px 0 4px;
+        }
+        .style-card .scolors .dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            flex-shrink: 0;
+        }
+        .style-card .sdesc {
+            font-size: 11px;
+            color: var(--ink);
+            line-height: 1.3;
+            min-height: 26px;
+            margin-bottom: 4px;
+        }
+        .style-card .simg {
+            width: 100%;
+            max-height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 4px 0 6px;
+            background: var(--bg2);
+            border: 1px solid var(--line);
+        }
+        .style-card .scss {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-bottom: 4px;
+        }
+        .style-card .scss .css-tag {
+            font-size: 9px;
+            background: var(--bg2);
+            color: var(--ink-soft);
+            padding: 1px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .style-card .scss .css-tag:active {
+            background: var(--accent);
+            color: #fff;
+        }
+        .style-card .sactions {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+            align-items: center;
+        }
+        .style-card .sactions button {
+            padding: 2px 8px;
+            border: none;
+            border-radius: 10px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: .2s;
+            background: var(--bg2);
+            color: var(--ink-soft);
+        }
+        .style-card .sactions button:active {
+            transform: scale(0.92);
+        }
+        .style-card .sactions .copy-style {
+            background: var(--accent);
+            color: #fff;
+        }
+        .style-card .sactions .star-style.active {
+            color: var(--star);
+        }
+        .style-card .sactions .del-style {
+            background: #fce4e4;
+            color: #e06b6b;
+        }
+        .style-card .sactions .img-btn {
+            background: var(--badge-bg);
+            color: var(--accent-deep);
+        }
+        .style-card .sactions .edit-btn {
+            background: var(--bg2);
+            color: var(--ink-soft);
+        }
+        .style-card .sactions .reset-btn {
+            background: var(--bg2);
+            color: var(--ink-soft);
+        }
+
+        /* ===== 形状卡片 ===== */
+        .shape-card .shape-preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            margin: 4px 0;
+        }
+        .shape-card .shape-preview .shape-el {
+            transition: all .3s ease;
+            background: var(--accent-deep);
+            width: 50px;
+            height: 50px;
+        }
+        .shape-card .shape-name {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--ink);
+        }
+        .shape-card .shape-use {
+            font-size: 10px;
+            color: var(--ink-soft);
+            text-align: center;
+        }
+        .shape-card .shape-check {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-size: 14px;
+            opacity: 0;
+            transition: .2s;
+        }
+        .shape-card.selected .shape-check {
+            opacity: 1;
+        }
+        .shape-card .shape-css {
+            font-size: 8px;
+            color: var(--ink-soft);
+            background: var(--bg2);
+            padding: 3px 6px;
+            border-radius: 6px;
+            margin-top: 4px;
+            font-family: monospace;
+            word-break: break-all;
+            text-align: center;
+            max-height: 40px;
+            overflow: hidden;
+        }
+
+        /* ===== CSS实验室 ===== */
+        .css-lab-preview {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 8px 0 12px;
+            border: 1px solid var(--line);
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all .3s ease;
+        }
+        .css-lab-preview .demo-box {
+            width: 120px;
+            height: 80px;
+            background: var(--accent-deep);
+            transition: all .3s ease;
+            margin: 0 auto;
+        }
+        .css-lab-preview .demo-text {
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--ink);
+            transition: all .3s ease;
+        }
+        .css-shape-btns {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 4px 0 8px;
+        }
+        .css-shape-btns button {
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--ink-soft);
+            font-size: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .css-shape-btns button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .css-shape-btns button:active {
+            transform: scale(0.94);
+        }
+        .css-preset-btns {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 4px 0 8px;
+        }
+        .css-preset-btns button {
+            padding: 3px 10px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--ink-soft);
+            font-size: 10px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .css-preset-btns button:active {
+            transform: scale(0.94);
+            background: var(--accent);
+            color: #fff;
+        }
+        .css-lab-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .css-lab-controls .ctrl-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .css-lab-controls .ctrl-row label {
+            font-size: 11px;
+            color: var(--ink-soft);
+            min-width: 36px;
+        }
+        .css-lab-controls .ctrl-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-deep);
+            height: 3px;
+        }
+        .css-lab-controls .ctrl-row .val {
+            font-size: 10px;
+            color: var(--ink);
+            min-width: 28px;
+            text-align: right;
+        }
+        .css-lab-controls .ctrl-row input[type="color"] {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0;
+            background: none;
+        }
+        .css-code-output {
+            background: var(--bg2);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: monospace;
+            font-size: 11px;
+            color: var(--ink);
+            margin: 8px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border: 1px solid var(--line);
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        /* ===== 急救卡片 ===== */
+        .firstaid-card .f-icon {
+            font-size: 16px;
+            margin-right: 4px;
+        }
+        .firstaid-card .f-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+        .firstaid-card .f-title .fbadge {
+            font-size: 9px;
+            font-weight: 400;
+            color: var(--accent-deep);
+            background: var(--badge-bg);
+            padding: 1px 8px;
+            border-radius: 10px;
+        }
+        .firstaid-card .f-symptom {
+            font-size: 12px;
+            color: var(--ink);
+            background: var(--bg);
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin: 4px 0;
+            border-left: 3px solid #e06b6b;
+        }
+        .firstaid-card .f-solution {
+            font-size: 12px;
+            color: var(--ink);
+            background: var(--bg2);
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin: 4px 0;
+            border-left: 3px solid #5aa681;
+        }
+        .firstaid-card .f-script {
+            font-size: 11px;
+            color: var(--ink-soft);
+            background: var(--badge-bg);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-family: inherit;
+            margin-bottom: 4px;
+        }
+        .firstaid-card .f-script code {
+            display: block;
+            font-family: inherit;
+            color: var(--accent-deep);
+        }
+        .firstaid-card .factions {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .firstaid-card .factions button {
+            padding: 2px 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: .2s;
+            background: var(--bg2);
+            color: var(--ink-soft);
+        }
+        .firstaid-card .factions button:active {
+            transform: scale(0.94);
+        }
+        .firstaid-card .factions .copy-fix {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* ===== 色卡 ===== */
+        .color-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 0 8px;
+        }
+        .color-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--card);
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: .3s ease;
+        }
+        .color-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-top: 6px;
+        }
+        .color-hex {
+            font-size: 12px;
+            color: var(--ink-soft);
+            background: var(--bg2);
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-family: monospace;
+        }
+        .color-groups {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 6px 0 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .color-groups::-webkit-scrollbar {
+            display: none;
+        }
+        .cg-btn {
+            flex: 0 0 auto;
+            padding: 3px 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--ink-soft);
+            font-size: 11px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .cg-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .cg-btn:active {
+            transform: scale(0.94);
+        }
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            padding: 4px 0 8px;
+        }
+        .color-dot {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            border: 2px solid var(--card);
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: 0 2px 8px var(--shadow);
+            position: relative;
+            min-height: 34px;
+        }
+        .color-dot:active {
+            transform: scale(0.90);
+        }
+        .color-dot.active {
+            border-color: var(--ink);
+            box-shadow: 0 0 0 3px rgba(168, 134, 92, 0.2);
+        }
+        .color-dot .dot-label {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 6px;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 500;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0 4px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: .2s;
+        }
+        .color-dot:hover .dot-label {
+            opacity: 1;
+        }
+        .color-dot .dot-check {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 10px;
+            color: #fff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: .2s;
+        }
+        .color-dot.active .dot-check {
+            opacity: 1;
+        }
+
+        .color-sliders {
+            background: var(--bg2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin: 4px 0 6px;
+        }
+        .color-sliders .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+        .color-sliders .slider-row label {
+            font-size: 11px;
+            color: var(--ink-soft);
+            min-width: 14px;
+            font-weight: 600;
+        }
+        .color-sliders input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-deep);
+            height: 3px;
+            border-radius: 4px;
+            background: var(--line);
+        }
+        .color-sliders .val {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--ink);
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .save-area {
+            background: var(--bg2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 6px;
+        }
+        .save-area .stitle {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        .save-area .srow {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .save-area input[type="text"] {
+            flex: 1;
+            min-width: 60px;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            font-size: 11px;
+            background: var(--card);
+            color: var(--ink);
+            outline: none;
+        }
+        .save-area input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+        .save-area .btn-save {
+            background: var(--accent-deep);
+            color: #fff;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .save-area .btn-save:active {
+            transform: scale(0.94);
+        }
+
+        /* ===== 底部栏 ===== */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--line);
+            padding: 8px 14px 14px;
+            box-shadow: 0 -4px 20px var(--shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 252, 249, 0.92);
+            z-index: 50;
+        }
+        .bottom-bar .status {
+            font-size: 11px;
+            color: var(--ink-soft);
+            margin-bottom: 4px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
+        .bottom-bar .status strong {
+            color: var(--accent-deep);
+        }
+        .bottom-bar .cmd-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .bottom-bar .cmd-row .cmd-text {
+            flex: 1;
+            background: var(--bg);
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--ink);
+            word-break: break-word;
+            line-height: 1.4;
+            max-height: 44px;
+            overflow-y: auto;
+            border: 1px solid var(--line);
+        }
+        .bottom-bar .cmd-row .btn-copy {
+            background: var(--accent-deep);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            flex-shrink: 0;
+        }
+        .bottom-bar .cmd-row .btn-copy:active {
+            transform: scale(0.94);
+        }
+        .bottom-bar .cmd-row .btn-copy.copied {
+            background: #5a9b7a;
+        }
+
+        .fab {
+            position: fixed;
+            right: 16px;
+            bottom: 90px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--accent-deep);
+            color: #fff;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px var(--shadow);
+            z-index: 50;
+            transition: transform .2s;
+        }
+        .fab:active {
+            transform: scale(0.90);
+        }
+
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .3);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+        .modal-mask.show {
+            display: flex;
+        }
+        .modal {
+            background: var(--card);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            padding: 20px 18px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+        .modal h3 {
+            color: var(--accent-deep);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 17px;
+        }
+        .modal label {
+            font-size: 12px;
+            color: var(--ink-soft);
+            display: block;
+            margin: 8px 0 3px;
+        }
+        .modal input,
+        .modal textarea,
+        .modal select {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+        }
+        .modal textarea {
+            min-height: 44px;
+            resize: vertical;
+        }
+        .modal .upload-zone {
+            border: 2px dashed var(--line);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .modal .upload-zone:active {
+            background: var(--bg2);
+        }
+        .modal .upload-zone img {
+            max-width: 100%;
+            max-height: 80px;
+            border-radius: 8px;
+        }
+        .modal .modal-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .modal .modal-btns button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .modal .modal-btns button:active {
+            transform: scale(0.96);
+        }
+        .modal .btn-cancel {
+            background: var(--bg2);
+            color: var(--ink-soft);
+        }
+        .modal .btn-save {
+            background: var(--accent-deep);
+            color: #fff;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--ink-soft);
+            padding: 24px 16px;
+            font-size: 13px;
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-80px);
+            background: var(--accent-deep);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            z-index: 200;
+            opacity: 0;
+            transition: all .3s;
+            box-shadow: 0 4px 20px var(--shadow);
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+            height: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--line);
+            border-radius: 4px;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-decor">
+        <span class="star1">☆</span>
+        <span class="star2">☆</span>
+        <span class="moon1">☾</span>
+        <span class="moon2">☾</span>
+    </div>
+
+    <div class="app" id="app">
+
+        <div class="header">
+            <h1><span>✦ 风格图鉴 ✦</span></h1>
+            <p>认识风格 · 认识颜色 · 认识形状 · 认识CSS · 急救翻车</p>
+        </div>
+
+        <div class="theme-bar" id="themeBar"></div>
+
+        <div class="tabs" id="mainTabs">
+            <button class="tab-btn active" data-tab="style">🎨 风格</button>
+            <button class="tab-btn" data-tab="color">🌈 色卡</button>
+            <button class="tab-btn" data-tab="shape">🔷 形状集</button>
+            <button class="tab-btn" data-tab="csslab">🧪 CSS实验室</button>
+            <button class="tab-btn" data-tab="firstaid">🩹 急救手册</button>
+        </div>
+
+        <!-- TAB 1: 风格 -->
+        <div class="tab-content active" id="tab-style">
+            <div class="search-row">
+                <div class="search-box"><span class="icon">⌕</span><input type="text" id="styleSearch" placeholder="搜索风格..."></div>
+                <button class="random-btn" onclick="randomStyle()">🎲</button>
+            </div>
+            <div class="sub-tabs" id="styleSubTabs"></div>
+            <div class="count-tip">共 <span id="styleCount">0</span> 个风格 · 点 ☆ 收藏 · 点击卡片选中 · 点击 ✎ 编辑</div>
+            <div class="grid" id="styleGrid"></div>
+            <div class="stats-bar" id="styleStats">
+                <span>⭐ 已收藏 <strong id="favCount">0</strong></span>
+                <span>📝 自建 <strong id="customCount">0</strong></span>
+                <span>📚 共 <strong id="totalCount">0</strong> 种风格</span>
+                <button class="export-btn" onclick="exportFavorites()">📤 导出收藏</button>
+            </div>
+        </div>
+
+        <!-- TAB 2: 色卡 -->
+        <div class="tab-content" id="tab-color">
+            <div class="color-display">
+                <div class="color-circle" id="colorCircle" style="background:#E07A5F;"></div>
+                <div class="color-name" id="colorName">脏橘色</div>
+                <div class="color-hex" id="colorHex">#E07A5F</div>
+            </div>
+            <div class="color-groups" id="colorGroups"></div>
+            <div class="color-palette" id="colorPalette"></div>
+            <div class="color-sliders">
+                <div class="slider-row"><label>R</label><input type="range" id="sliderR" min="0" max="255" value="224"><span class="val" id="valR">224</span></div>
+                <div class="slider-row"><label>G</label><input type="range" id="sliderG" min="0" max="255" value="122"><span class="val" id="valG">122</span></div>
+                <div class="slider-row"><label>B</label><input type="range" id="sliderB" min="0" max="255" value="95"><span class="val" id="valB">95</span></div>
+            </div>
+            <div class="save-area">
+                <div class="stitle">💾 保存配色为风格</div>
+                <div class="srow"><input type="text" id="saveColorName" placeholder="风格名字"><button class="btn-save" id="saveColorBtn">保存</button></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: 形状集 -->
+        <div class="tab-content" id="tab-shape">
+            <div class="search-row">
+                <div class="search-box"><span class="icon">⌕</span><input type="text" id="shapeSearch" placeholder="搜索形状..."></div>
+                <button class="random-btn" onclick="randomShape()">🎲</button>
+            </div>
+            <div class="sub-tabs" id="shapeSubTabs"></div>
+            <div class="count-tip">共 <span id="shapeCount">0</span> 种形状 · 点击多选 · 对比不同形状</div>
+            <div class="grid" id="shapeGrid"></div>
+            <div class="stats-bar" style="border-top:none;padding-top:4px;">
+                <span>已选 <strong id="shapeSelectedCount">0</strong> 种形状</span>
+                <button class="export-btn" onclick="clearShapes()">清空选择</button>
+                <button class="export-btn" onclick="openShapeAdd()">➕ 添加形状</button>
+            </div>
+        </div>
+
+        <!-- TAB 4: CSS实验室 -->
+        <div class="tab-content" id="tab-csslab">
+            <div class="count-tip">🧪 调一调 · 看一看 · CSS就这么简单</div>
+            <div class="css-shape-btns" id="cssShapeBtns"></div>
+            <div class="css-preset-btns" id="cssPresetBtns"></div>
+            <div class="css-lab-preview" id="cssLabPreview">
+                <div class="demo-box" id="cssDemoBox"></div>
+                <div class="demo-text" id="cssDemoText">预览文字</div>
+            </div>
+            <div class="css-lab-controls" id="cssLabControls">
+                <div class="ctrl-row"><label>圆角</label><input type="range" id="cssRadius" min="0" max="50" value="12"><span class="val" id="cssRadiusVal">12px</span></div>
+                <div class="ctrl-row"><label>阴影</label><input type="range" id="cssShadow" min="0" max="30" value="8"><span class="val" id="cssShadowVal">8px</span></div>
+                <div class="ctrl-row"><label>颜色</label><input type="color" id="cssColor" value="#E07A5F"><span style="font-size:10px;color:var(--ink-soft);">点击换色</span></div>
+                <div class="ctrl-row"><label>字体</label><input type="range" id="cssFontSize" min="12" max="32" value="16"><span class="val" id="cssFontSizeVal">16px</span></div>
+                <div class="ctrl-row"><label>间距</label><input type="range" id="cssPadding" min="4" max="40" value="16"><span class="val" id="cssPaddingVal">16px</span></div>
+                <div class="ctrl-row"><label>边框</label><input type="range" id="cssBorder" min="0" max="6" value="1"><span class="val" id="cssBorderVal">1px</span></div>
+            </div>
+            <div class="css-code-output" id="cssCodeOutput">/* CSS代码会在这里显示 */</div>
+            <button class="btn-save" style="width:100%;padding:8px;border-radius:12px;border:none;background:var(--accent-deep);color:#fff;font-size:13px;cursor:pointer;" onclick="copyCssCode()">📋 复制CSS代码</button>
+        </div>
+
+        <!-- TAB 5: 急救手册 -->
+        <div class="tab-content" id="tab-firstaid">
+            <div class="search-box"><span class="icon">⌕</span><input type="text" id="firstaidSearch" placeholder="搜索错误..."></div>
+            <div class="sub-tabs" id="firstaidSubTabs"></div>
+            <div class="count-tip">共 <span id="firstaidCount">0</span> 条急救 · 遇到问题查一下</div>
+            <div class="grid" id="firstaidGrid"></div>
+            <div class="stats-bar" style="border-top:none;padding-top:4px;">
+                <button class="export-btn" onclick="openFirstaidAdd()">➕ 添加急救</button>
+            </div>
+        </div>
+
+        <!-- ===== 悬浮添加 ===== -->
+        <button class="fab" id="fabBtn">＋</button>
+
+        <!-- ===== 底部指令栏 ===== -->
+        <div class="bottom-bar" id="bottomBar">
+            <div class="status" id="bottomStatus"><span>✦ 选风格 + 选颜色 → 自动生成话术</span></div>
+            <div class="cmd-row">
+                <div class="cmd-text" id="cmdText">选好风格和颜色后，这里会自动生成话术 ✨</div>
+                <button class="btn-copy" id="copyCmdBtn">📋 复制</button>
+            </div>
+        </div>
+
+        <!-- ===== 通用弹窗 ===== -->
+        <div class="modal-mask" id="modalMask"><div class="modal"><h3 id="modalTitle">✎ 编辑风格</h3><div id="modalBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeModal()">取消</button><button class="btn-save" onclick="saveModal()">保存</button></div></div></div>
+
+        <!-- ===== 急救添加弹窗 ===== -->
+        <div class="modal-mask" id="firstaidModalMask"><div class="modal"><h3 id="firstaidModalTitle">🩹 添加急救记录</h3><div id="firstaidModalBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeFirstaidModal()">取消</button><button class="btn-save" onclick="saveFirstaid()">保存</button></div></div></div>
+
+        <!-- ===== 形状添加弹窗 ===== -->
+        <div class="modal-mask" id="shapeModalMask"><div class="modal"><h3 id="shapeModalTitle">🔷 添加我的形状</h3><div id="shapeModalBody"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeShapeModal()">取消</button><button class="btn-save" onclick="saveShape()">保存</button></div></div></div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  预设风格数据（50种）
+        // ============================================================
+        const PRESET_STYLES = [
+            { id: 's1', name: '手账风', cat: '可爱系', colors: ['#e07a5f', '#fdf8f3', '#f4e9dd'], radius: 24,
+                desc: '米白+脏橘，像手写笔记本，温暖治愈', css: ['圆角', '背景色', '阴影', '字体'],
+                script: '请用手账风设计页面，主色#e07a5f，背景#fdf8f3，大圆角，温暖治愈感。' },
+            { id: 's2', name: '马卡龙风', cat: '可爱系', colors: ['#ffb5c2', '#fff5f5', '#b5ead7'], radius: 22,
+                desc: '粉+薄荷+淡紫，像甜品一样软萌', css: ['圆角', '背景色', '颜色', '阴影'],
+                script: '请用马卡龙风设计页面，主色#ffb5c2，背景#fff5f5，柔和圆润，软萌可爱。' },
+            { id: 's3', name: '果冻风', cat: '可爱系', colors: ['#ff85a2', '#fff0f5', '#a8d8ea'], radius: 24,
+                desc: '透明Q弹，像喜之郎果冻，光泽感强', css: ['圆角', '背景色', '阴影', '透明度'],
+                script: '请用果冻风设计页面，主色#ff85a2，背景#fff0f5，半透明光泽感，Q弹可爱。' },
+            { id: 's4', name: '奶油风', cat: '可爱系', colors: ['#f5cba7', '#fff8f0', '#fdebd0'], radius: 20,
+                desc: '暖白+奶油黄，像蛋糕一样绵软', css: ['圆角', '背景色', '阴影', '字体'],
+                script: '请用奶油风设计页面，主色#f5cba7，背景#fff8f0，温暖绵软，像奶油蛋糕。' },
+            { id: 's5', name: '软糖风', cat: '可爱系', colors: ['#ff6b6b', '#fff5f5', '#ffd93d'], radius: 22,
+                desc: '鲜艳半透明，像橡皮糖，色彩跳跃', css: ['圆角', '背景色', '透明度', '颜色'],
+                script: '请用软糖风设计页面，主色#ff6b6b，背景#fff5f5，鲜艳半透明，活泼跳跃。' },
+            { id: 's6', name: '娃娃风', cat: '可爱系', colors: ['#f8a5c2', '#fff0f5', '#ffd1dc'], radius: 20,
+                desc: '蕾丝+蝴蝶结+粉色调，像洋娃娃', css: ['圆角', '背景色', '字体', '边框'],
+                script: '请用娃娃风设计页面，主色#f8a5c2，背景#fff0f5，精致可爱，像洋娃娃。' },
+            { id: 's7', name: '森林风', cat: '可爱系', colors: ['#2d6a4f', '#f5f0e8', '#8b9a6b'], radius: 18,
+                desc: '墨绿+棕色+藤编纹理，像森林小屋', css: ['圆角', '背景色', '阴影', '字体'],
+                script: '请用森林风设计页面，主色#2d6a4f，背景#f5f0e8，自然治愈，像森林小屋。' },
+            { id: 's8', name: '小清新风', cat: '可爱系', colors: ['#7ec8c6', '#fafcf5', '#f5f0e8'], radius: 20,
+                desc: '马卡龙色+留白，清爽治愈', css: ['圆角', '背景色', '颜色', '字体'],
+                script: '请用小清新风设计页面，主色#7ec8c6，背景#fafcf5，清爽治愈，留白多。' },
+            { id: 's9', name: '极简风', cat: '简约系', colors: ['#2d2d2d', '#ffffff', '#f5f5f5'], radius: 4,
+                desc: '白+灰，只有必要元素，干净利落', css: ['圆角', '背景色', '边框', '字体'],
+                script: '请用极简风设计页面，主色#2d2d2d，背景#ffffff，干净利落，留白多。' },
+            { id: 's10', name: '扁平风', cat: '简约系', colors: ['#4a90d9', '#ffffff', '#f0f4f8'], radius: 6,
+                desc: '纯色块无阴影，简单直接', css: ['圆角', '背景色', '颜色', '字体'],
+                script: '请用扁平风设计页面，主色#4a90d9，背景#ffffff，纯色块，简单直接。' },
+            { id: 's11', name: '商务风', cat: '简约系', colors: ['#1a3a5c', '#f5f7fa', '#ffffff'], radius: 6,
+                desc: '深蓝+白，像办公软件，专业稳重', css: ['圆角', '背景色', '字体', '边框'],
+                script: '请用商务风设计页面，主色#1a3a5c，背景#f5f7fa，专业稳重，清晰易读。' },
+            { id: 's12', name: '瑞士风', cat: '简约系', colors: ['#1a1a1a', '#ffffff', '#e8e0d8'], radius: 2,
+                desc: '网格+无衬线字体，秩序感强', css: ['圆角', '背景色', '字体', '布局'],
+                script: '请用瑞士风设计页面，主色#1a1a1a，背景#ffffff，网格布局，秩序感强。' },
+            { id: 's13', name: '便当盒风', cat: '简约系', colors: ['#4a4a4a', '#fafafa', '#e8e0d8'], radius: 8,
+                desc: '格子分块排列，像日式便当', css: ['圆角', '背景色', '阴影', '布局'],
+                script: '请用便当盒风设计页面，主色#4a4a4a，背景#fafafa，格子分块，规整清晰。' },
+            { id: 's14', name: '北欧风', cat: '简约系', colors: ['#8ba3a3', '#f5f3f0', '#d4c9c0'], radius: 12,
+                desc: '自然色+简约，像宜家', css: ['圆角', '背景色', '颜色', '字体'],
+                script: '请用北欧风设计页面，主色#8ba3a3，背景#f5f3f0，自然简约，舒适温馨。' },
+            { id: 's15', name: '日系风', cat: '简约系', colors: ['#8b9a6b', '#f5f0e8', '#e8e0d8'], radius: 16,
+                desc: '米白+低饱和，宁静禅意', css: ['圆角', '背景色', '字体', '内边距'],
+                script: '请用日系风设计页面，主色#8b9a6b，背景#f5f0e8，宁静禅意，柔和舒适。' },
+            { id: 's16', name: '韩系风', cat: '简约系', colors: ['#f5a0b0', '#fff5f5', '#e8e0d8'], radius: 14,
+                desc: '柔和渐变+精致排版，像韩国APP', css: ['圆角', '背景色', '颜色', '字体'],
+                script: '请用韩系风设计页面，主色#f5a0b0，背景#fff5f5，柔和渐变，精致排版。' },
+            { id: 's17', name: '杂志风', cat: '简约系', colors: ['#2d2d2d', '#ffffff', '#e8e0d8'], radius: 4,
+                desc: '大字+图文混排，像时尚杂志', css: ['圆角', '背景色', '字体', '阴影'],
+                script: '请用杂志风设计页面，主色#2d2d2d，背景#ffffff，大字排版，图文混排。' },
+            { id: 's18', name: '暗黑风', cat: '酷炫系', colors: ['#1a1a2e', '#6c5ce7', '#dfe6e9'], radius: 8,
+                desc: '深色+霓虹点缀，酷炫神秘', css: ['背景色', '阴影', '字体', '颜色'],
+                script: '请用暗黑风设计页面，主色#6c5ce7，背景#1a1a2e，深色神秘，霓虹点缀。' },
+            { id: 's19', name: '霓虹风', cat: '酷炫系', colors: ['#0d0d0d', '#ff0055', '#00f5ff'], radius: 4,
+                desc: '黑色+荧光粉/蓝，赛博朋克', css: ['背景色', '颜色', '阴影', '动画'],
+                script: '请用霓虹风设计页面，主色#ff0055，背景#0d0d0d，荧光色，赛博朋克感。' },
+            { id: 's20', name: '毛玻璃风', cat: '酷炫系', colors: ['#6c5ce7', 'rgba(255,255,255,0.15)', '#a29bfe'],
+                radius: 20,
+                desc: '背景模糊+半透明，像磨砂玻璃', css: ['圆角', '背景色', '透明度', '阴影', '模糊效果'],
+                script: '请用毛玻璃风设计页面，主色#6c5ce7，背景紫粉渐变，卡片半透明毛玻璃，大圆角20px。' },
+            { id: 's21', name: '液态玻璃', cat: '酷炫系', colors: ['#a29bfe', 'rgba(255,255,255,0.2)', '#fd79a8'],
+                radius: 18,
+                desc: '流动光泽+透明，像水滴', css: ['圆角', '背景色', '透明度', '阴影', '动画'],
+                script: '请用液态玻璃风设计页面，主色#a29bfe，流动光泽感，透明层次丰富。' },
+            { id: 's22', name: '新拟态', cat: '酷炫系', colors: ['#e0e5ec', '#a3b1c6', '#ffffff'], radius: 16,
+                desc: '柔和浮雕，同色系阴影', css: ['圆角', '背景色', '阴影', '颜色'],
+                script: '请用新拟态设计页面，主色#e0e5ec，同色系深浅阴影，柔和浮雕感。' },
+            { id: 's23', name: '赛博朋克', cat: '酷炫系', colors: ['#0a0a0a', '#ff0055', '#00f5ff'], radius: 4,
+                desc: '紫+粉+蓝，未来科技感', css: ['背景色', '颜色', '阴影', '字体'],
+                script: '请用赛博朋克风设计页面，主色#ff0055，背景#0a0a0a，紫粉蓝，未来科技。' },
+            { id: 's24', name: '蒸汽波', cat: '酷炫系', colors: ['#ff6b9d', '#b8a9c9', '#f5e6d3'], radius: 16,
+                desc: '粉+蓝+故障艺术，复古迷幻', css: ['圆角', '背景色', '颜色', '阴影', '动画'],
+                script: '请用蒸汽波风设计页面，主色#ff6b9d，背景#f5e6d3，复古迷幻，故障艺术。' },
+            { id: 's25', name: '科技感', cat: '酷炫系', colors: ['#0a1628', '#00d4ff', '#ffffff'], radius: 8,
+                desc: '深蓝+发光线条，像科技公司', css: ['背景色', '颜色', '字体', '阴影'],
+                script: '请用科技感风设计页面，主色#00d4ff，背景#0a1628，发光线条，科技未来。' },
+            { id: 's26', name: '全息风', cat: '酷炫系', colors: ['#c084fc', '#f9a8d4', '#fcd34d'], radius: 20,
+                desc: '彩虹渐变+光泽，像镭射卡', css: ['圆角', '背景色', '颜色', '阴影', '动画'],
+                script: '请用全息风设计页面，主色#c084fc，彩虹渐变光泽，镭射感，炫彩夺目。' },
+            { id: 's27', name: '孟菲斯风', cat: '艺术系', colors: ['#ff6b6b', '#f5f0e8', '#ffd93d'], radius: 8,
+                desc: '鲜艳撞色+几何图形，活泼大胆', css: ['圆角', '背景色', '颜色', '阴影', '动画'],
+                script: '请用孟菲斯风设计页面，主色#ff6b6b，背景#f5f0e8，鲜艳撞色，几何趣味。' },
+            { id: 's28', name: '包豪斯风', cat: '艺术系', colors: ['#e63946', '#f5f0e8', '#1a1a1a'], radius: 0,
+                desc: '圆形/方形/三角形，理性高级', css: ['圆角', '背景色', '颜色', '字体', '布局'],
+                script: '请用包豪斯风设计页面，主色#e63946，背景#f5f0e8，几何图形，理性高级。' },
+            { id: 's29', name: '波普风', cat: '艺术系', colors: ['#ff0055', '#ffff00', '#ffffff'], radius: 4,
+                desc: '高对比+漫画网点，像安迪·沃霍尔', css: ['圆角', '背景色', '颜色', '阴影', '动画'],
+                script: '请用波普风设计页面，主色#ff0055，背景#ffff00，高对比，流行艺术感。' },
+            { id: 's30', name: '中国风', cat: '艺术系', colors: ['#c41a1a', '#f5f0e8', '#d4a54a'], radius: 12,
+                desc: '朱红+藏蓝+金色，古典雅致', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用中国风设计页面，主色#c41a1a，背景#f5f0e8，朱红藏蓝，古典雅致。' },
+            { id: 's31', name: '复古风', cat: '艺术系', colors: ['#c68a5b', '#f5ede3', '#8b7355'], radius: 12,
+                desc: '黄+棕，旧照片感，怀旧做旧', css: ['圆角', '背景色', '阴影', '字体', '边框'],
+                script: '请用复古风设计页面，主色#c68a5b，背景#f5ede3，怀旧做旧，温暖复古。' },
+            { id: 's32', name: '新粗野主义', cat: '艺术系', colors: ['#1a1a1a', '#f5f0e8', '#ff6b6b'], radius: 0,
+                desc: '硬阴影+粗边框+无圆角，反精致', css: ['圆角', '背景色', '颜色', '边框', '阴影'],
+                script: '请用新粗野主义设计页面，主色#1a1a1a，背景#f5f0e8，硬朗粗粝，反精致。' },
+            { id: 's33', name: '装饰艺术', cat: '艺术系', colors: ['#c9a84c', '#1a1a2e', '#f5f0e8'], radius: 8,
+                desc: '金色+几何对称，复古奢华', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用装饰艺术风设计页面，主色#c9a84c，背景#1a1a2e，金色几何，复古奢华。' },
+            { id: 's34', name: '中世纪现代', cat: '艺术系', colors: ['#e67e22', '#f5f0e8', '#2d6a4f'], radius: 10,
+                desc: '暖橙+木色，1950年代美式复古', css: ['圆角', '背景色', '颜色', '字体', '阴影'],
+                script: '请用中世纪现代风设计页面，主色#e67e22，背景#f5f0e8，暖橙木色，复古温馨。' },
+            { id: 's35', name: '酸风', cat: '艺术系', colors: ['#ff0055', '#00f5ff', '#ffff00'], radius: 4,
+                desc: '荧光渐变+扭曲字体，迷幻感', css: ['圆角', '背景色', '颜色', '字体', '动画'],
+                script: '请用酸风设计页面，主色#ff0055，背景#00f5ff，荧光渐变，迷幻个性。' },
+            { id: 's36', name: '粘土风', cat: '自然系', colors: ['#f5a0b0', '#faf0e6', '#b8a9c9'], radius: 24,
+                desc: '内外阴影+Q弹，像儿童粘土', css: ['圆角', '背景色', '阴影', '颜色', '动画'],
+                script: '请用粘土风设计页面，主色#f5a0b0，背景#faf0e6，Q弹立体，像儿童粘土。' },
+            { id: 's37', name: '拟物风', cat: '自然系', colors: ['#8b7355', '#f5f0e8', '#d4a54a'], radius: 12,
+                desc: '模仿真实材质，像皮革/木纹/金属', css: ['圆角', '背景色', '阴影', '字体', '边框'],
+                script: '请用拟物风设计页面，主色#8b7355，背景#f5f0e8，真实材质感，皮革木纹。' },
+            { id: 's38', name: '手绘风', cat: '自然系', colors: ['#2d2d2d', '#fdf8f3', '#e07a5f'], radius: 20,
+                desc: '手写字体+不规则线条，像绘本', css: ['圆角', '背景色', '字体', '边框'],
+                script: '请用手绘风设计页面，主色#2d2d2d，背景#fdf8f3，手写字体，绘本感。' },
+            { id: 's39', name: '水彩风', cat: '自然系', colors: ['#a8d8ea', '#faf0e6', '#f5a0b0'], radius: 20,
+                desc: '晕染+透明感，像水彩画', css: ['圆角', '背景色', '颜色', '透明度', '动画'],
+                script: '请用水彩风设计页面，主色#a8d8ea，背景#faf0e6，晕染透明，水彩画感。' },
+            { id: 's40', name: '油画风', cat: '自然系', colors: ['#8b7355', '#f5ede3', '#c68a5b'], radius: 14,
+                desc: '厚涂质感+丰富纹理，像油画布', css: ['圆角', '背景色', '颜色', '阴影', '字体'],
+                script: '请用油画风设计页面，主色#8b7355，背景#f5ede3，厚涂纹理，油画质感。' },
+            { id: 's41', name: '国潮风', cat: '自然系', colors: ['#c41a1a', '#f5f0e8', '#d4a54a'], radius: 12,
+                desc: '传统纹样+现代色彩，新中式', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用国潮风设计页面，主色#c41a1a，背景#f5f0e8，传统纹样，现代新中式。' },
+            { id: 's42', name: '和风', cat: '自然系', colors: ['#d4a54a', '#f5f0e8', '#8b9a6b'], radius: 16,
+                desc: '金箔+和纸+浮世绘，日式传统', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用和风设计页面，主色#d4a54a，背景#f5f0e8，金箔和纸，日式传统。' },
+            { id: 's43', name: '波西米亚风', cat: '自然系', colors: ['#e67e22', '#f5f0e8', '#c68a5b'], radius: 16,
+                desc: '编织+流苏+暖色，自由随性', css: ['圆角', '背景色', '颜色', '字体', '阴影'],
+                script: '请用波西米亚风设计页面，主色#e67e22，背景#f5f0e8，编织流苏，自由随性。' },
+            { id: 's44', name: '终端风', cat: '特殊系', colors: ['#0d0d0d', '#00ff41', '#ffffff'], radius: 2,
+                desc: '黑色+绿色字符，像黑客界面', css: ['背景色', '颜色', '字体', '边框'],
+                script: '请用终端风设计页面，主色#00ff41，背景#0d0d0d，绿色字符，黑客界面。' },
+            { id: 's45', name: '像素风', cat: '特殊系', colors: ['#2d2d2d', '#f5f0e8', '#ff6b6b'], radius: 0,
+                desc: '方块像素，像8位游戏机', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用像素风设计页面，主色#2d2d2d，背景#f5f0e8，方块像素，8位游戏感。' },
+            { id: 's46', name: '故障风', cat: '特殊系', colors: ['#0d0d0d', '#ff0055', '#00f5ff'], radius: 4,
+                desc: '撕裂+重影+杂色，像坏掉的电视', css: ['背景色', '颜色', '字体', '动画', '阴影'],
+                script: '请用故障风设计页面，主色#ff0055，背景#0d0d0d，撕裂重影，故障艺术。' },
+            { id: 's47', name: '低保真风', cat: '特殊系', colors: ['#f5f0e8', '#8b7355', '#2d2d2d'], radius: 12,
+                desc: '噪点+粗糙质感，像老照片', css: ['圆角', '背景色', '颜色', '字体', '阴影'],
+                script: '请用低保真风设计页面，主色#8b7355，背景#f5f0e8，噪点粗糙，老照片感。' },
+            { id: 's48', name: '极繁风', cat: '特殊系', colors: ['#ff0055', '#ffff00', '#00f5ff'], radius: 4,
+                desc: '填满+撞色+装饰过剩，反极简', css: ['圆角', '背景色', '颜色', '字体', '动画'],
+                script: '请用极繁风设计页面，主色#ff0055，背景#ffff00，填满撞色，装饰过剩。' },
+            { id: 's49', name: '奢华风', cat: '特殊系', colors: ['#1a1a2e', '#c9a84c', '#ffffff'], radius: 12,
+                desc: '金色+大理石+深色，高端酒店感', css: ['圆角', '背景色', '颜色', '字体', '阴影'],
+                script: '请用奢华风设计页面，主色#c9a84c，背景#1a1a2e，金色大理石，高端奢华。' },
+            { id: 's50', name: '工业风', cat: '特殊系', colors: ['#2d2d2d', '#8a7a6e', '#f5f0e8'], radius: 8,
+                desc: '水泥+铁管+裸露结构，工厂感', css: ['圆角', '背景色', '颜色', '字体', '边框'],
+                script: '请用工业风设计页面，主色#2d2d2d，背景#8a7a6e，水泥铁管，工业粗犷。' },
+        ];
+
+        // ============================================================
+        //  色卡数据
+        // ============================================================
+        const COLOR_GROUPS = {
+            '🔴 红色': ['#FFF0F0', '#FFD6D6', '#FFBCBC', '#FFA3A3', '#FF8989', '#FF6F6F', '#FF5555', '#E63E3E', '#CC2828',
+                '#B21212'
+            ],
+            '🟠 橙色': ['#FFF5F0', '#FFEAD6', '#FFDFBC', '#FFD4A3', '#FFC989', '#FFBE6F', '#FFB355', '#E6963E', '#CC7A28',
+                '#B25D12'
+            ],
+            '🟡 黄色': ['#FFFFF0', '#FFFFD6', '#FFFFBC', '#FFFFA3', '#FFFF89', '#FFFF6F', '#FFFF55', '#E6E63E', '#CCCC28',
+                '#B2B212'
+            ],
+            '🟢 绿色': ['#F0FFF0', '#D6FFD6', '#BCFFBC', '#A3FFA3', '#89FF89', '#6FFF6F', '#55FF55', '#3EE63E', '#28CC28',
+                '#12B212'
+            ],
+            '🔵 蓝色': ['#F0F5FF', '#D6E5FF', '#BCD5FF', '#A3C5FF', '#89B5FF', '#6FA5FF', '#5595FF', '#3E78E6', '#285CCC',
+                '#1240B2'
+            ],
+            '🟣 紫色': ['#F5F0FF', '#EAD6FF', '#DFBCFF', '#D4A3FF', '#C989FF', '#BE6FFF', '#B355FF', '#963EE6', '#7A28CC',
+                '#5D12B2'
+            ],
+            '🩷 粉色': ['#FFF0F5', '#FFD6E5', '#FFBCD5', '#FFA3C5', '#FF89B5', '#FF6FA5', '#FF5595', '#E63E78', '#CC285C',
+                '#B21240'
+            ],
+        };
+        const COLOR_NAMES = {
+            '#FFF0F0': '极淡红',
+            '#FFD6D6': '淡红',
+            '#FFBCBC': '浅红',
+            '#FFA3A3': '柔红',
+            '#FF8989': '中红',
+            '#FF6F6F': '亮红',
+            '#FF5555': '正红',
+            '#E63E3E': '深红',
+            '#CC2828': '暗红',
+            '#B21212': '酒红',
+            '#FFF5F0': '极淡橙',
+            '#FFEAD6': '淡橙',
+            '#FFDFBC': '浅橙',
+            '#FFD4A3': '柔橙',
+            '#FFC989': '中橙',
+            '#FFBE6F': '亮橙',
+            '#FFB355': '正橙',
+            '#E6963E': '深橙',
+            '#CC7A28': '暗橙',
+            '#B25D12': '棕橙',
+            '#FFFFF0': '极淡黄',
+            '#FFFFD6': '淡黄',
+            '#FFFFBC': '浅黄',
+            '#FFFFA3': '柔黄',
+            '#FFFF89': '中黄',
+            '#FFFF6F': '亮黄',
+            '#FFFF55': '正黄',
+            '#E6E63E': '深黄',
+            '#CCCC28': '暗黄',
+            '#B2B212': '橄榄',
+            '#F0FFF0': '极淡绿',
+            '#D6FFD6': '淡绿',
+            '#BCFFBC': '浅绿',
+            '#A3FFA3': '柔绿',
+            '#89FF89': '中绿',
+            '#6FFF6F': '亮绿',
+            '#55FF55': '正绿',
+            '#3EE63E': '深绿',
+            '#28CC28': '暗绿',
+            '#12B212': '翠绿',
+            '#F0F5FF': '极淡蓝',
+            '#D6E5FF': '淡蓝',
+            '#BCD5FF': '浅蓝',
+            '#A3C5FF': '柔蓝',
+            '#89B5FF': '中蓝',
+            '#6FA5FF': '亮蓝',
+            '#5595FF': '正蓝',
+            '#3E78E6': '深蓝',
+            '#285CCC': '暗蓝',
+            '#1240B2': '藏蓝',
+            '#F5F0FF': '极淡紫',
+            '#EAD6FF': '淡紫',
+            '#DFBCFF': '浅紫',
+            '#D4A3FF': '柔紫',
+            '#C989FF': '中紫',
+            '#BE6FFF': '亮紫',
+            '#B355FF': '正紫',
+            '#963EE6': '深紫',
+            '#7A28CC': '暗紫',
+            '#5D12B2': '紫罗兰',
+            '#FFF0F5': '极淡粉',
+            '#FFD6E5': '淡粉',
+            '#FFBCD5': '浅粉',
+            '#FFA3C5': '柔粉',
+            '#FF89B5': '中粉',
+            '#FF6FA5': '亮粉',
+            '#FF5595': '正粉',
+            '#E63E78': '深粉',
+            '#CC285C': '暗粉',
+            '#B21240': '玫瑰粉',
+        };
+        // ============================================================
+        //  形状数据（53种）
+        // ============================================================
+        const SHAPE_DATA = [
+            { id: 'sh1', name: '圆形', icon: '●', css: 'border-radius: 50%;', use: '头像、按钮、徽标', cat: '基础' },
+            { id: 'sh2', name: '椭圆形', icon: '⬮', css: 'border-radius: 50%; width: 140px; height: 80px;',
+                use: '头像变形、图标', cat: '基础' },
+            { id: 'sh3', name: '正方形', icon: '■', css: 'border-radius: 0;', use: '卡片、图片、布局', cat: '基础' },
+            { id: 'sh4', name: '长方形', icon: '▬', css: 'border-radius: 0; width: 140px; height: 80px;', use: '横幅、卡片',
+                cat: '基础' },
+            { id: 'sh5', name: '圆角方形', icon: '▣', css: 'border-radius: 16px;', use: '卡片、按钮、输入框', cat: '基础' },
+            { id: 'sh6', name: '正三角形', icon: '▲', css: 'clip-path: polygon(50% 0%, 0% 100%, 100% 100%);',
+                use: '指示器、箭头', cat: '基础' },
+            { id: 'sh7', name: '倒三角形', icon: '▼', css: 'clip-path: polygon(50% 100%, 0% 0%, 100% 0%);',
+                use: '指示器、下拉', cat: '基础' },
+            { id: 'sh8', name: '菱形', icon: '◆', css: 'clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);',
+                use: '强调元素、标签', cat: '基础' },
+            { id: 'sh9', name: '梯形', icon: '⏢', css: 'clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);',
+                use: '布局、装饰', cat: '基础' },
+            { id: 'sh10', name: '平行四边形', icon: '▱', css: 'clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);',
+                use: '动感、科技', cat: '基础' },
+            { id: 'sh11', name: '五边形', icon: '⬠', css: 'clip-path: polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%);',
+                use: '科技感、装饰', cat: '多边形' },
+            { id: 'sh12', name: '六边形', icon: '⬡',
+                css: 'clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);', use: '科技感、网格',
+                cat: '多边形' },
+            { id: 'sh13', name: '七边形', icon: '⬠',
+                css: 'clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);',
+                use: '个性装饰', cat: '多边形' },
+            { id: 'sh14', name: '八边形', icon: '⬡',
+                css: 'clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);',
+                use: '复古、标签', cat: '多边形' },
+            { id: 'sh15', name: '九边形', icon: '⬠',
+                css: 'clip-path: polygon(50% 0%, 78% 10%, 97% 35%, 100% 65%, 80% 90%, 50% 100%, 20% 90%, 0% 65%, 3% 35%, 22% 10%);',
+                use: '装饰', cat: '多边形' },
+            { id: 'sh16', name: '十边形', icon: '⬡',
+                css: 'clip-path: polygon(50% 0%, 80% 10%, 100% 35%, 100% 65%, 80% 90%, 50% 100%, 20% 90%, 0% 65%, 0% 35%, 20% 10%);',
+                use: '装饰、徽章', cat: '多边形' },
+            { id: 'sh17', name: '十二边形', icon: '⬡',
+                css: 'clip-path: polygon(50% 0%, 65% 5%, 85% 25%, 100% 45%, 100% 65%, 85% 85%, 65% 100%, 50% 95%, 35% 100%, 15% 85%, 0% 65%, 0% 45%, 15% 25%, 35% 5%);',
+                use: '精致装饰', cat: '多边形' },
+            { id: 'sh18', name: '四角星', icon: '✦', css: 'clip-path: polygon(50% 0%, 65% 35%, 100% 35%, 70% 55%, 85% 90%, 50% 70%, 15% 90%, 30% 55%, 0% 35%, 35% 35%);',
+                use: '装饰、强调', cat: '星形' },
+            { id: 'sh19', name: '五角星', icon: '★',
+                css: 'clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);',
+                use: '收藏、评分', cat: '星形' },
+            { id: 'sh20', name: '六角星', icon: '✡',
+                css: 'clip-path: polygon(50% 0%, 65% 35%, 100% 35%, 75% 65%, 85% 100%, 50% 75%, 15% 100%, 25% 65%, 0% 35%, 35% 35%);',
+                use: '宗教/文化符号', cat: '星形' },
+            { id: 'sh21', name: '八角星', icon: '✦',
+                css: 'clip-path: polygon(50% 0%, 65% 35%, 100% 35%, 70% 55%, 85% 90%, 50% 70%, 15% 90%, 30% 55%, 0% 35%, 35% 35%);',
+                use: '装饰、强调', cat: '星形' },
+            { id: 'sh22', name: '十角星', icon: '✦',
+                css: 'clip-path: polygon(50% 0%, 60% 30%, 100% 30%, 70% 50%, 85% 85%, 50% 65%, 15% 85%, 30% 50%, 0% 30%, 40% 30%);',
+                use: '装饰', cat: '星形' },
+            { id: 'sh23', name: '十二角星', icon: '✦',
+                css: 'clip-path: polygon(50% 0%, 55% 25%, 85% 15%, 75% 40%, 100% 55%, 75% 70%, 85% 95%, 55% 85%, 50% 100%, 45% 85%, 15% 95%, 25% 70%, 0% 55%, 25% 40%, 15% 15%, 45% 25%);',
+                use: '精致装饰', cat: '星形' },
+            { id: 'sh24', name: '满月', icon: '🌕', css: 'border-radius: 50%; box-shadow: 0 0 30px rgba(255,215,0,0.3);',
+                use: '夜晚、浪漫', cat: '自然' },
+            { id: 'sh25', name: '弯月', icon: '☾', css: 'border-radius: 50%; box-shadow: -20px 0 0 0 currentColor; width: 50px; height: 50px; margin-left: 25px;',
+                use: '夜晚、神秘', cat: '自然' },
+            { id: 'sh26', name: '月牙', icon: '🌙', css: 'border-radius: 50%; box-shadow: -15px 0 0 0 currentColor; width: 40px; height: 40px; margin-left: 20px;',
+                use: '夜晚、可爱', cat: '自然' },
+            { id: 'sh27', name: '水滴', icon: '💧', css: 'border-radius: 50% 50% 50% 0; transform: rotate(-45deg);',
+                use: '天气、自然', cat: '自然' },
+            { id: 'sh28', name: '鸡蛋', icon: '🥚', css: 'border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;',
+                use: '自然、装饰', cat: '自然' },
+            { id: 'sh29', name: '树叶', icon: '🍃', css: 'clip-path: path("M50 0 C70 30 100 50 80 80 C60 100 40 90 20 70 C0 50 20 20 50 0 Z");',
+                use: '自然、环保', cat: '自然' },
+            { id: 'sh30', name: '云朵', icon: '☁️',
+                css: 'border-radius: 50%; box-shadow: 20px -10px 0 0 currentColor, 40px 0 0 0 currentColor, 20px 15px 0 0 currentColor; width: 40px; height: 40px;',
+                use: '天气、可爱', cat: '自然' },
+            { id: 'sh31', name: '花朵', icon: '🌸',
+                css: 'clip-path: path("M50 10 C60 30 90 20 80 50 C90 80 60 70 50 90 C40 70 10 80 20 50 C10 20 40 30 50 10 Z");',
+                use: '自然、装饰', cat: '自然' },
+            { id: 'sh32', name: '心形', icon: '♥',
+                css: 'clip-path: path("M50 90 C20 65 0 45 0 25 A25 25 0 0 1 50 10 A25 25 0 0 1 100 25 C100 45 80 65 50 90 Z");',
+                use: '点赞、收藏、情感', cat: '装饰' },
+            { id: 'sh33', name: '拱形', icon: '⌒', css: 'clip-path: polygon(0% 100%, 0% 40%, 20% 20%, 50% 0%, 80% 20%, 100% 40%, 100% 100%);',
+                use: '建筑感、装饰', cat: '装饰' },
+            { id: 'sh34', name: '螺旋', icon: '🌀', css: 'border-radius: 50%; background: conic-gradient(from 0deg, currentColor 0deg, transparent 40deg, currentColor 80deg, transparent 120deg, currentColor 160deg, transparent 200deg, currentColor 240deg, transparent 280deg, currentColor 320deg, transparent 360deg);',
+                use: '抽象、装饰', cat: '装饰' },
+            { id: 'sh35', name: '无限符号', icon: '∞',
+                css: 'clip-path: path("M25 50 A20 25 0 1 1 25 0 A20 25 0 1 1 25 50 Z"); transform: rotate(90deg);',
+                use: '永恒、循环', cat: '装饰' },
+            { id: 'sh36', name: '爆炸星芒', icon: '✦',
+                css: 'clip-path: polygon(50% 0%, 60% 35%, 100% 35%, 70% 55%, 85% 90%, 50% 70%, 15% 90%, 30% 55%, 0% 35%, 40% 35%, 50% 0%, 50% 20%, 50% 0%);',
+                use: '强调、促销', cat: '装饰' },
+            { id: 'sh37', name: '新月', icon: '☾', css: 'border-radius: 50%; box-shadow: -25px 0 0 0 currentColor; width: 50px; height: 50px; margin-left: 25px;',
+                use: '夜晚、浪漫', cat: '装饰' },
+            { id: 'sh38', name: '对话气泡', icon: '💬',
+                css: 'clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 60% 75%, 40% 100%, 45% 75%, 0% 75%);',
+                use: '评论、消息', cat: '装饰' },
+            { id: 'sh39', name: '标签形', icon: '🏷️', css: 'clip-path: polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%);',
+                use: '标签、分类', cat: 'UI' },
+            { id: 'sh40', name: '盾牌形', icon: '🛡️',
+                css: 'clip-path: polygon(50% 0%, 100% 20%, 100% 70%, 50% 100%, 0% 70%, 0% 20%);', use: '安全、认证',
+                cat: 'UI' },
+            { id: 'sh41', name: 'V形箭头', icon: '▸', css: 'clip-path: polygon(0% 0%, 100% 50%, 0% 100%);', use: '导航、指示',
+                cat: 'UI' },
+            { id: 'sh42', name: '右箭头', icon: '➡️',
+                css: 'clip-path: polygon(0% 40%, 70% 40%, 70% 10%, 100% 50%, 70% 90%, 70% 60%, 0% 60%);',
+                use: '导航、按钮', cat: 'UI' },
+            { id: 'sh43', name: '放大镜', icon: '🔍',
+                css: 'border-radius: 50%; border: 6px solid currentColor; position: relative; box-shadow: 12px 12px 0 0 currentColor;',
+                use: '搜索、查找', cat: 'UI' },
+            { id: 'sh44', name: '汉堡菜单', icon: '☰', css: 'border-top: 4px solid currentColor; border-bottom: 4px solid currentColor; height: 4px; width: 40px; box-shadow: 0 -12px 0 0 currentColor, 0 12px 0 0 currentColor; background: transparent;',
+                use: '移动端菜单', cat: 'UI' },
+            { id: 'sh45', name: '三点菜单', icon: '⋯',
+                css: 'border-radius: 50%; box-shadow: -12px 0 0 0 currentColor, 12px 0 0 0 currentColor; width: 4px; height: 4px;',
+                use: '更多操作', cat: 'UI' },
+            { id: 'sh46', name: '播放按钮', icon: '▶️',
+                css: 'clip-path: polygon(0% 0%, 100% 50%, 0% 100%); width: 40px; height: 50px;', use: '视频、音频',
+                cat: 'UI' },
+            { id: 'sh47', name: '暂停按钮', icon: '⏸️',
+                css: 'box-shadow: -10px 0 0 0 currentColor, 10px 0 0 0 currentColor; width: 4px; height: 30px; background: transparent;',
+                use: '视频、音频', cat: 'UI' },
+            { id: 'sh48', name: '丝带/徽章', icon: '🎀',
+                css: 'clip-path: polygon(0% 0%, 100% 0%, 90% 50%, 100% 100%, 50% 80%, 0% 100%, 10% 50%);',
+                use: '勋章、成就', cat: 'UI' },
+            { id: 'sh49', name: '吃豆人', icon: '🟡',
+                css: 'clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); border-radius: 50%; background: radial-gradient(circle at 35% 45%, transparent 20%, currentColor 20%);',
+                use: '趣味、游戏', cat: '趣味' },
+            { id: 'sh50', name: '十字形', icon: '✚', css: 'clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%);',
+                use: '医疗、宗教', cat: '趣味' },
+            { id: 'sh51', name: 'X形', icon: '✕',
+                css: 'clip-path: polygon(0% 0%, 35% 0%, 50% 15%, 65% 0%, 100% 0%, 100% 35%, 85% 50%, 100% 65%, 100% 100%, 65% 100%, 50% 85%, 35% 100%, 0% 100%, 0% 65%, 15% 50%, 0% 35%);',
+                use: '关闭、删除', cat: '趣味' },
+            { id: 'sh52', name: '加号', icon: '➕',
+                css: 'clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%);',
+                use: '添加、展开', cat: '趣味' },
+            { id: 'sh53', name: '对勾', icon: '✓',
+                css: 'clip-path: path("M10 40 L30 60 L70 10 L60 0 L30 45 L20 30 Z"); width: 60px; height: 50px;',
+                use: '确认、完成', cat: '趣味' },
+        ];
+
+        // ============================================================
+        //  急救手册数据（100条）
+        // ============================================================
+        const PRESET_FIRSTAID = [
+            { id: 'f1', name: '东西全挤在一起', cat: '布局', symptom: '文字贴着边框，卡片无间距，压抑', solution: '加 padding 和 margin',
+                script: '请给卡片加16px内边距，卡片间加12px间距' },
+            { id: 'f2', name: '手机上看字小得像蚂蚁', cat: '布局', symptom: '手机上文字极小，需双指放大', solution: '加 viewport + rem',
+                script: '请在头部加 viewport，字体用rem单位' },
+            { id: 'f3', name: '底部内容被挡住', cat: '布局', symptom: '底部栏盖住内容', solution: 'body加 padding-bottom',
+                script: '请把页面底部留白改成200px' },
+            { id: 'f4', name: '内容贴着屏幕边缘', cat: '布局', symptom: '文字顶着左右边框', solution: '给容器加左右内边距',
+                script: '请给页面加左右16px内边距' },
+            { id: 'f5', name: '一行放不下挤到下一行', cat: '布局', symptom: '元素超出容器宽度', solution: '用 flex-wrap 或改宽度',
+                script: '请用flex-wrap让元素自动换行' },
+            { id: 'f6', name: '上下左右没居中', cat: '布局', symptom: '元素偏在角落', solution: '用 flex 居中',
+                script: '请用flex让这个元素水平垂直居中' },
+            { id: 'f7', name: '两个元素重叠', cat: '布局', symptom: '一个盖住另一个', solution: '调整定位或层级',
+                script: '请把这两个元素分开，不要重叠' },
+            { id: 'f8', name: '突然出现横向滚动条', cat: '布局', symptom: '页面多了横向滚动条', solution: '检查 overflow',
+                script: '请去掉横向滚动条，设置 overflow-x:hidden' },
+            { id: 'f9', name: '卡片高矮不齐', cat: '布局', symptom: '一排卡片高度不一样', solution: '给统一高度或flex对齐',
+                script: '请让这排卡片高度一致，用flex对齐' },
+            { id: 'f10', name: '网格排列不整齐', cat: '布局', symptom: '网格布局乱七八糟', solution: '检查 grid 属性',
+                script: '请用grid布局让卡片整齐排列成三列' },
+            { id: 'f11', name: '间距忽大忽小', cat: '布局', symptom: '元素之间间距不一致', solution: '统一使用 gap 或 margin',
+                script: '请统一所有卡片之间的间距为12px' },
+            { id: 'f12', name: '内容超出容器', cat: '布局', symptom: '文字或图片跑出去了', solution: '加 overflow:hidden',
+                script: '请让超出容器的内容隐藏' },
+            { id: 'f13', name: '输入框和标签没对齐', cat: '布局', symptom: '表单元素歪歪扭扭', solution: '用 grid 或 flex 对齐',
+                script: '请把标签和输入框用flex对齐' },
+            { id: 'f14', name: '悬浮元素位置不对', cat: '布局', symptom: '浮动元素跑到奇怪位置', solution: '用 flex 替代 float',
+                script: '请用flex替代float来布局' },
+            { id: 'f15', name: '页面结构散乱', cat: '布局', symptom: '整体没有骨架感', solution: '用语义化标签',
+                script: '请用header/main/footer重构页面结构' },
+            { id: 'f16', name: 'UI太粗糙不精致', cat: '风格', symptom: '边框硬、阴影重、圆角小', solution: '加圆角+减阴影+加内边距',
+                script: '请把圆角从8px改成16px，阴影减淡' },
+            { id: 'f17', name: '阴影又脏又黑', cat: '风格', symptom: '阴影像污渍', solution: '用有色阴影+降透明度',
+                script: '请用比背景深的色做阴影，透明度降到0.08' },
+            { id: 'f18', name: '按钮没有主次', cat: '风格', symptom: '所有按钮一样', solution: '主按钮实心，辅按钮空心',
+                script: '请让主按钮实心橙色，辅助按钮空心边框' },
+            { id: 'f19', name: '缺乏文字层级', cat: '风格', symptom: '标题正文一样大', solution: '区分字体大小和粗细',
+                script: '请把标题22px粗体，正文16px，备注13px灰' },
+            { id: 'f20', name: '字体太小或太大', cat: '风格', symptom: '字看着不舒服', solution: '正文14-16px最舒服',
+                script: '请把正文字体改成15px，行高1.6' },
+            { id: 'f21', name: '背景太白像毛坯房', cat: '风格', symptom: '纯白背景廉价', solution: '用暖白或冷白 #f7f4f0',
+                script: '请把背景色改成 #f7f4f0 暖白色' },
+            { id: 'f22', name: '没有设计风格', cat: '风格', symptom: '页面没有统一风格', solution: '选一个风格方向',
+                script: '请帮我用手账风统一设计整个页面' },
+            { id: 'f23', name: '风格混搭太杂', cat: '风格', symptom: '多种风格混在一起', solution: '统一视觉语言',
+                script: '请统一页面风格，不要混搭不同风格' },
+            { id: 'f24', name: '图标风格不统一', cat: '风格', symptom: '线性和面性混用', solution: '统一图标风格',
+                script: '请把所有图标统一成线性风格' },
+            { id: 'f25', name: '装饰过度', cat: '风格', symptom: '花里胡哨', solution: '删掉多余装饰',
+                script: '请去掉多余的装饰元素，保持简洁' },
+            { id: 'f26', name: '缺乏一致性', cat: '风格', symptom: '不同页面像两个APP', solution: '统一组件样式',
+                script: '请统一所有按钮、卡片、字体样式' },
+            { id: 'f27', name: '圆角不统一', cat: '风格', symptom: '有的圆角大有的小', solution: '统一圆角数值',
+                script: '请把所有卡片统一成16px圆角' },
+            { id: 'f28', name: '阴影不统一', cat: '风格', symptom: '有的重有的轻', solution: '统一阴影数值',
+                script: '请统一所有卡片的阴影样式' },
+            { id: 'f29', name: '风格和内容不匹配', cat: '风格', symptom: '严肃内容用可爱风', solution: '风格要匹配内容',
+                script: '请根据内容主题调整风格' },
+            { id: 'f30', name: '品牌感弱', cat: '风格', symptom: '看不出是谁家的', solution: '加品牌色和标志',
+                script: '请加入品牌色#E07A5F和品牌标识' },
+            { id: 'f31', name: '颜色太刺眼', cat: '配色', symptom: '高饱和色眼睛疼', solution: '降饱和度用柔和色',
+                script: '请把主色从红改成脏橘色' },
+            { id: 'f32', name: '颜色太脏灰蒙蒙', cat: '配色', symptom: '颜色不清爽', solution: '提高明度/纯度',
+                script: '请把颜色明度调亮一点' },
+            { id: 'f33', name: '背景和文字看不清', cat: '配色', symptom: '对比度不足', solution: '加深文字颜色',
+                script: '请加深文字颜色，和背景有明显对比' },
+            { id: 'f34', name: '颜色太多像调色盘', cat: '配色', symptom: '超过3种颜色', solution: '限制在3种以内',
+                script: '请只保留主色和背景色，去掉多余的彩色' },
+            { id: 'f35', name: '浅色配浅色', cat: '配色', symptom: '分不清边界', solution: '拉开明度差距',
+                script: '请把其中一个颜色调深或调浅' },
+            { id: 'f36', name: '深色配深色', cat: '配色', symptom: '分不清边界', solution: '拉开明度差距',
+                script: '请把其中一个颜色调亮' },
+            { id: 'f37', name: '渐变太夸张', cat: '配色', symptom: '色差过大', solution: '用相近色柔和过渡',
+                script: '请用同色系柔和渐变' },
+            { id: 'f38', name: '颜色没有情感', cat: '配色', symptom: '配色无情绪', solution: '根据场景选色',
+                script: '请用暖色调营造温馨感' },
+            { id: 'f39', name: '品牌色使用不当', cat: '配色', symptom: '品牌色太扎眼', solution: '降低品牌色使用面积',
+                script: '请把品牌色用在关键位置，不要大面积使用' },
+            { id: 'f40', name: '黑白灰没有层次', cat: '配色', symptom: '所有灰色都一样', solution: '用不同灰度区分层级',
+                script: '请用深灰#333、中灰#666、浅灰#999区分层级' },
+            { id: 'f41', name: '颜色代码混乱', cat: '配色', symptom: '色码不统一', solution: '统一用HEX或HSL',
+                script: '请统一使用HEX色码' },
+            { id: 'f42', name: '夜间模式太亮', cat: '配色', symptom: '深夜用亮色刺眼', solution: '做深色适配',
+                script: '请适配深色模式' },
+            { id: 'f43', name: '色弱用户看不清', cat: '配色', symptom: '红绿配色', solution: '用更多维度区分',
+                script: '请用颜色+图标/文字双重区分' },
+            { id: 'f44', name: '强调色太弱', cat: '配色', symptom: '重点不突出', solution: '用对比色强调',
+                script: '请用高亮色强调关键信息' },
+            { id: 'f45', name: '背景纹理太多', cat: '配色', symptom: '眼花缭乱', solution: '简化背景',
+                script: '请去掉背景纹理，用纯色' },
+            { id: 'f46', name: '按钮点上去没反应', cat: '交互', symptom: '点击无反馈', solution: '加 :active 状态',
+                script: '请给按钮加点击反馈，按下去缩放0.95' },
+            { id: 'f47', name: '重复提交', cat: '交互', symptom: '用户连点好几下', solution: '加加载状态',
+                script: '请加点击后的加载状态，按钮变灰转圈' },
+            { id: 'f48', name: '交互元素状态缺失', cat: '交互', symptom: '看不出能不能点', solution: '加四种状态',
+                script: '请给按钮加正常/悬停/点击/禁用状态' },
+            { id: 'f49', name: '弹窗关不掉', cat: '交互', symptom: '只能刷新页面', solution: '加关闭+遮罩+ESC',
+                script: '请加关闭按钮，点击遮罩也能关闭，支持ESC' },
+            { id: 'f50', name: '没有加载反馈', cat: '交互', symptom: '不知道在加载', solution: '加加载动画',
+                script: '请在数据加载时显示转圈动画' },
+            { id: 'f51', name: '成功/失败没提示', cat: '交互', symptom: '操作完不知道结果', solution: '加Toast提示',
+                script: '请操作后显示成功或失败的Toast提示' },
+            { id: 'f52', name: '可点元素太小', cat: '交互', symptom: '手指点不到', solution: '加大点击区域',
+                script: '请把按钮最小尺寸设为44x44px' },
+            { id: 'f53', name: '点击区域重叠', cat: '交互', symptom: '点A触发B', solution: '分离点击区域',
+                script: '请把两个点击区域分开，不要重叠' },
+            { id: 'f54', name: '滚动不流畅', cat: '交互', symptom: '卡卡的感觉', solution: '加平滑滚动',
+                script: '请加 smooth 平滑滚动效果' },
+            { id: 'f55', name: '动画太慢', cat: '交互', symptom: '等待太久', solution: '加快动画速度',
+                script: '请把动画时间从0.5s改成0.25s' },
+            { id: 'f56', name: '动画太快', cat: '交互', symptom: '看不清过程', solution: '减慢动画速度',
+                script: '请把动画时间改成0.3s' },
+            { id: 'f57', name: '没有过渡效果', cat: '交互', symptom: '突然出现消失', solution: '加淡入淡出',
+                script: '请给元素加0.3s淡入淡出过渡' },
+            { id: 'f58', name: '手势操作不灵敏', cat: '交互', symptom: '滑动没反应', solution: '检查touch事件',
+                script: '请检查touch事件的响应' },
+            { id: 'f59', name: '长按和点击冲突', cat: '交互', symptom: '长按触发点击', solution: '加延迟判断',
+                script: '请区分点击和长按，长按300ms后触发' },
+            { id: 'f60', name: '刷新后丢失状态', cat: '交互', symptom: '数据重置', solution: '存localStorage',
+                script: '请用localStorage保存用户操作状态' },
+            { id: 'f61', name: '手机电脑显示不同', cat: '响应式', symptom: '手机上乱了', solution: '加媒体查询',
+                script: '请在宽度小于768px时切换为单列' },
+            { id: 'f62', name: '图片在手机上太大', cat: '响应式', symptom: '图片撑爆屏幕', solution: '图片宽度100%',
+                script: '请把图片宽度设为100%，高度自适应' },
+            { id: 'f63', name: '字体在手机上太小', cat: '响应式', symptom: '手机字太小', solution: '用相对单位',
+                script: '请用vw或rem做字体，手机自动适配' },
+            { id: 'f64', name: '导航在手机上挤不下', cat: '响应式', symptom: '导航溢出', solution: '改成汉堡菜单',
+                script: '请在大屏显示导航，小屏显示汉堡菜单' },
+            { id: 'f65', name: '表格在手机上横向滚动', cat: '响应式', symptom: '表格太宽', solution: '改成卡片列表',
+                script: '请在手机上把表格改成卡片列表' },
+            { id: 'f66', name: '弹窗在手机上太大', cat: '响应式', symptom: '弹窗占满屏幕', solution: '弹窗适配手机',
+                script: '请让弹窗在手机上不超过90%屏幕' },
+            { id: 'f67', name: '左右滑动不流畅', cat: '响应式', symptom: '触摸卡顿', solution: '加触控优化',
+                script: '请加 -webkit-overflow-scrolling:touch' },
+            { id: 'f68', name: '横竖屏切换错乱', cat: '响应式', symptom: '旋转后布局乱', solution: '加 orientation 适配',
+                script: '请适配横竖屏切换' },
+            { id: 'f69', name: '安全区域未适配', cat: '响应式', symptom: '刘海屏遮挡', solution: '加 safe-area',
+                script: '请加 safe-area-inset 适配刘海屏' },
+            { id: 'f70', name: '视网膜屏幕模糊', cat: '响应式', symptom: '图片模糊', solution: '用2x/3x图片',
+                script: '请用高清图片适配视网膜屏幕' },
+            { id: 'f71', name: '行距太小挤在一起', cat: '排版', symptom: '文字叠文字', solution: '行高1.5-1.8',
+                script: '请把行高设为1.6' },
+            { id: 'f72', name: '行距太大断开', cat: '排版', symptom: '行与行太远', solution: '行高1.5-1.8',
+                script: '请把行高设为1.5' },
+            { id: 'f73', name: '段落太宽难阅读', cat: '排版', symptom: '一行太长', solution: '限制最大宽度',
+                script: '请把段落最大宽度设为600px' },
+            { id: 'f74', name: '标题层级混乱', cat: '排版', symptom: 'h1/h2/h3乱用', solution: '按层级使用',
+                script: '请按h1>h2>h3层级正确使用标题' },
+            { id: 'f75', name: '文字对齐不统一', cat: '排版', symptom: '有的左有的中', solution: '统一对齐方式',
+                script: '请统一所有正文左对齐' },
+            { id: 'f76', name: '标点符号错误', cat: '排版', symptom: '中英文标点混用', solution: '统一标点',
+                script: '请统一使用中文标点符号' },
+            { id: 'f77', name: '英文单词被截断', cat: '排版', symptom: '单词断开', solution: '加 word-break',
+                script: '请加 word-break:keep-all' },
+            { id: 'f78', name: '文本溢出没有处理', cat: '排版', symptom: '文字跑出去', solution: '加溢出省略号',
+                script: '请超出文字显示省略号' },
+            { id: 'f79', name: '数字不对齐', cat: '排版', symptom: '数字歪歪扭扭', solution: '用等宽字体',
+                script: '请用等宽字体显示数字' },
+            { id: 'f80', name: '引用样式没有', cat: '排版', symptom: '引用和正文一样', solution: '加引用样式',
+                script: '请给引用文字加左边框和特殊样式' },
+            { id: 'f81', name: '图片太大加载慢', cat: '图片', symptom: '页面卡顿', solution: '压缩图片',
+                script: '请把图片压缩到200KB以内' },
+            { id: 'f82', name: '图片没有描述', cat: '图片', symptom: '盲人看不到', solution: '加 alt 属性',
+                script: '请给所有图片加 alt 描述文字' },
+            { id: 'f83', name: '图片被拉伸变形', cat: '图片', symptom: '比例不对', solution: '用 object-fit:cover',
+                script: '请用 object-fit:cover 保持比例' },
+            { id: 'f84', name: '图片加载时空白', cat: '图片', symptom: '突然出现', solution: '加背景色占位',
+                script: '请给图片加背景色占位' },
+            { id: 'f85', name: '图片分辨率模糊', cat: '图片', symptom: '看不清', solution: '用高清图',
+                script: '请用2x分辨率图片' },
+            { id: 'f86', name: 'SVG颜色不能改', cat: '图片', symptom: '改不了颜色', solution: '用 currentColor',
+                script: '请用 currentColor 让SVG可变色' },
+            { id: 'f87', name: '图标和文字不对齐', cat: '图片', symptom: '图标跑偏', solution: '用 flex 对齐',
+                script: '请用flex让图标和文字垂直居中' },
+            { id: 'f88', name: '背景图重复', cat: '图片', symptom: '背景花', solution: '加 no-repeat',
+                script: '请加 background-repeat:no-repeat' },
+            { id: 'f89', name: '背景图位置不对', cat: '图片', symptom: '图偏移', solution: '调 background-position',
+                script: '请把背景图居中对齐' },
+            { id: 'f90', name: '懒加载没做', cat: '图片', symptom: '一次性加载所有图', solution: '加懒加载',
+                script: '请给图片加 loading="lazy"' },
+            { id: 'f91', name: '输入框没有标签', cat: '表单', symptom: '不知道填什么', solution: '加 label',
+                script: '请给输入框加 label 标签' },
+            { id: 'f92', name: '错误提示不清晰', cat: '表单', symptom: '不知道错在哪', solution: '加具体错误信息',
+                script: '请显示"请输入正确的邮箱格式"' },
+            { id: 'f93', name: '提交无反馈', cat: '表单', symptom: '不知道提交成功没', solution: '加成功/失败提示',
+                script: '请提交后显示成功或失败提示' },
+            { id: 'f94', name: '必填项没标记', cat: '表单', symptom: '不知道哪些必填', solution: '加红色星号',
+                script: '请在必填项上加红色*号' },
+            { id: 'f95', name: '表单太长', cat: '表单', symptom: '用户不想填', solution: '分步或精简',
+                script: '请把表单分成多步或精简字段' },
+            { id: 'f96', name: '输入框太小', cat: '表单', symptom: '打字不方便', solution: '加大输入框',
+                script: '请把输入框高度设为44px' },
+            { id: 'f97', name: '密码明文显示', cat: '表单', symptom: '不安全', solution: '加显隐切换',
+                script: '请加密码显隐切换眼睛按钮' },
+            { id: 'f98', name: '选择器选项太多', cat: '表单', symptom: '找到手酸', solution: '加搜索功能',
+                script: '请给选择器加搜索过滤功能' },
+            { id: 'f99', name: '提交按钮被键盘挡住', cat: '表单', symptom: '点不到提交', solution: '键盘弹出时上移',
+                script: '请确保键盘弹出时提交按钮可见' },
+            { id: 'f100', name: '未填写完整就提交', cat: '表单', symptom: '表单空提交', solution: '加表单验证',
+                script: '请做表单验证，空字段提示错误' },
+        ];
+
+        // ============================================================
+        //  主题 + 分类定义
+        // ============================================================
+        const THEMES = [
+            { key: 'milktea', name: '奶茶', color: '#c8a97e' },
+            { key: 'mint', name: '薄荷', color: '#7fc4a0' },
+            { key: 'sakura', name: '樱花', color: '#e79ab5' },
+            { key: 'sage', name: '鼠尾草', color: '#9caf88' },
+            { key: 'hazeblue', name: '雾霾蓝', color: '#89a8c2' },
+            { key: 'night', name: '星空', color: '#8b7fd6' },
+        ];
+
+        const STYLE_CATS = [
+            { key: 'all', name: '✧ 全部' },
+            { key: 'favorite', name: '⭐ 收藏' },
+            { key: 'custom', name: '📝 我的风格' },
+            { key: '可爱系', name: '🌸 可爱' },
+            { key: '简约系', name: '🎯 简约' },
+            { key: '酷炫系', name: '🔥 酷炫' },
+            { key: '艺术系', name: '🏛️ 艺术' },
+            { key: '自然系', name: '🌿 自然' },
+            { key: '特殊系', name: '⚡ 特殊' },
+        ];
+
+        const FIRSTAID_CATS = [
+            { key: 'all', name: '✧ 全部' },
+            { key: '布局', name: '📐 布局' },
+            { key: '风格', name: '🎨 风格' },
+            { key: '配色', name: '🎯 配色' },
+            { key: '交互', name: '✋ 交互' },
+            { key: '响应式', name: '📱 响应式' },
+            { key: '排版', name: '✍️ 排版' },
+            { key: '图片', name: '🖼️ 图片' },
+            { key: '表单', name: '📝 表单' },
+        ];
+
+        const SHAPE_CATS = [
+            { key: 'all', name: '✧ 全部' },
+            { key: '基础', name: '🔵 基础' },
+            { key: '多边形', name: '⬡ 多边形' },
+            { key: '星形', name: '⭐ 星形' },
+            { key: '自然', name: '🌿 自然' },
+            { key: '装饰', name: '🎨 装饰' },
+            { key: 'UI', name: '📱 UI' },
+            { key: '趣味', name: '🎮 趣味' },
+        ];
+
+        // ============================================================
+        //  localStorage 数据加载
+        // ============================================================
+        let userStyles = JSON.parse(localStorage.getItem('user_styles') || '[]');
+        let styleImages = JSON.parse(localStorage.getItem('style_images') || '{}');
+        let favorites = JSON.parse(localStorage.getItem('style_fav') || '[]');
+        let userFirstaid = JSON.parse(localStorage.getItem('user_firstaid') || '[]');
+        let userFirstaidCats = JSON.parse(localStorage.getItem('user_firstaid_cats') || '[]');
+        let userShapes = JSON.parse(localStorage.getItem('user_shapes') || '[]');
+        let userShapeCats = JSON.parse(localStorage.getItem('user_shape_cats') || '[]');
+        let userStyleCats = JSON.parse(localStorage.getItem('user_style_cats') || '[]');
+        let selectedShapes = JSON.parse(localStorage.getItem('selected_shapes') || '[]');
+
+        // ============================================================
+        //  状态变量
+        // ============================================================
+        let currentTab = 'style';
+        let styleCat = 'all';
+        let styleSearch = '';
+        let firstaidCat = 'all';
+        let firstaidSearch = '';
+        let shapeCat = 'all';
+        let shapeSearch = '';
+        let selectedStyle = null;
+        let selectedColors = ['#E07A5F'];
+        let showAllStyles = false;
+        let editingStyleId = null;
+        let editingFirstaidId = null;
+        let editingShapeId = null;
+        let pendingImage = null;
+        let currentColorGroup = '🔴 红色';
+        let cssShape = 'rounded';
+        let cssState = { radius: 12, shadow: 8, color: '#E07A5F', fontSize: 16, padding: 16, border: 1 };
+        let modalSaveCallback = null;
+
+        // ============================================================
+        //  辅助函数
+        // ============================================================
+        function allStyles() { return [...PRESET_STYLES, ...userStyles]; }
+
+        function allFirstaid() { return [...PRESET_FIRSTAID, ...userFirstaid]; }
+
+        function allShapes() { return [...SHAPE_DATA, ...userShapes]; }
+
+        function getStyleCats() {
+            const preset = STYLE_CATS.filter(c => c.key !== 'all' && c.key !== 'favorite' && c.key !== 'custom');
+            const user = userStyleCats.map(name => ({ key: name, name: '✨ ' + name }));
+            return [...preset, ...user];
+        }
+
+        function getFirstaidCats() {
+            const preset = FIRSTAID_CATS.filter(c => c.key !== 'all');
+            const user = userFirstaidCats.map(name => ({ key: name, name: '✨ ' + name }));
+            return [{ key: 'all', name: '✧ 全部' }, ...preset, ...user];
+        }
+
+        function getShapeCats() {
+            const preset = SHAPE_CATS.filter(c => c.key !== 'all');
+            const user = userShapeCats.map(name => ({ key: name, name: '✨ ' + name }));
+            return [{ key: 'all', name: '✧ 全部' }, ...preset, ...user];
+        }
+
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2000);
+        }
+
+        function copyText(text) {
+            const done = () => toast('✓ 已复制');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else fallbackCopy(text, done);
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy');
+                done(); } catch (e) { toast('复制失败'); }
+            document.body.removeChild(ta);
+        }
+
+        function getNextId() { return 'c' + Date.now(); }
+
+        // ============================================================
+        //  主题切换
+        // ============================================================
+        function initTheme() {
+            const saved = localStorage.getItem('style_theme') || 'milktea';
+            document.documentElement.setAttribute('data-theme', saved);
+            document.getElementById('themeBar').innerHTML = THEMES.map(t =>
+                `<div class="theme-dot${t.key === saved ? ' active' : ''}" style="background:${t.color}" onclick="setTheme('${t.key}')"><span>${t.name}</span></div>`
+            ).join('');
+        }
+
+        function setTheme(key) {
+            document.documentElement.setAttribute('data-theme', key);
+            localStorage.setItem('style_theme', key);
+            initTheme();
+        }
+
+        // ============================================================
+        //  Tab切换
+        // ============================================================
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('#mainTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + tab));
+            if (tab === 'style') renderStyles();
+            if (tab === 'color') renderColorGroups();
+            if (tab === 'shape') renderShapes();
+            if (tab === 'csslab') updateCssLab();
+            if (tab === 'firstaid') renderFirstaid();
+            document.getElementById('fabBtn').style.display = (tab === 'style' || tab === 'firstaid' || tab === 'shape') ?
+                'block' : 'none';
+        }
+
+        document.getElementById('mainTabs').addEventListener('click', function(e) {
+            const btn = e.target.closest('.tab-btn');
+            if (btn) switchTab(btn.dataset.tab);
+        });
+
+        // ============================================================
+        //  风格渲染（所有卡片都显示小铅笔）
+        // ============================================================
+        function getFilteredStyles() {
+            let list = allStyles();
+            if (styleCat === 'favorite') list = list.filter(x => favorites.includes(x.id));
+            else if (styleCat === 'custom') list = list.filter(x => String(x.id).startsWith('c'));
+            else if (styleCat !== 'all') list = list.filter(x => x.cat === styleCat);
+            if (styleSearch) {
+                const k = styleSearch.toLowerCase();
+                list = list.filter(x => x.name.toLowerCase().includes(k) || x.desc.toLowerCase().includes(k));
+            }
+            return list;
+        }
+
+        function renderStyles() {
+            const grid = document.getElementById('styleGrid');
+            const list = getFilteredStyles();
+            document.getElementById('styleCount').textContent = list.length;
+            let display = list;
+            if (styleCat === 'all' && !showAllStyles) display = list.slice(0, 12);
+
+            if (!display.length) {
+                grid.innerHTML = '<div class="empty">✦ 这里还空空的 ✦<br>点右下角 ＋ 添加你的风格</div>';
+                updateStats();
+                return;
+            }
+
+            grid.innerHTML = display.map(item => {
+                const isFav = favorites.includes(item.id);
+                const isCustom = String(item.id).startsWith('c');
+                const isSelected = selectedStyle === item.id;
+                const img = styleImages[item.id];
+                const colorsHtml = item.colors.slice(0, 3).map(c =>
+                    `<span class="dot" style="background:${c};"></span>`
+                ).join('');
+                const cssTags = item.css ? item.css.map(t =>
+                    `<span class="css-tag" onclick="event.stopPropagation();toast('🔍 搜索「${t}」')">${t}</span>`
+                ).join('') : '';
+                const scriptText = item.script || `请用【${item.name}】风格设计页面，主色${item.colors[0] || ''}，背景${item.colors[1] || ''}，${item.desc || ''}。`;
+                const radius = item.radius || 16;
+
+                return `<div class="card style-card${isSelected ? ' selected' : ''}" style="border-radius:${radius}px;" onclick="selectStyle('${item.id}')">
+                            <div class="sname">${item.name} <span class="tag${isCustom ? ' user' : ''}">${item.cat}</span></div>
+                            <div class="scolors">${colorsHtml}</div>
+                            <div class="sdesc">${item.desc}</div>
+                            ${img ? `<img class="simg" src="${img}" onclick="event.stopPropagation();">` : ''}
+                            <div class="scss">${cssTags}</div>
+                            <div class="sactions">
+                                <button class="copy-style" onclick="event.stopPropagation();copyText('${scriptText.replace(/'/g, "\\'")}')">📋 话术</button>
+                                <button class="img-btn" onclick="event.stopPropagation();document.getElementById('upload_${item.id}').click()">🖼</button>
+                                <input type="file" id="upload_${item.id}" accept="image/*" style="display:none" onchange="uploadStyleImg('${item.id}', this)">
+                                <button class="star-style${isFav ? ' active' : ''}" onclick="event.stopPropagation();toggleFav('${item.id}')">${isFav ? '★' : '☆'}</button>
+                                <button class="edit-btn" onclick="event.stopPropagation();openStyleEdit('${item.id}')">✎</button>
+                                ${isCustom ? `<button class="reset-btn" onclick="event.stopPropagation();resetStyle('${item.id}')">↺</button>` : ''}
+                                ${isCustom ? `<button class="del-style" onclick="event.stopPropagation();deleteStyle('${item.id}')">✕</button>` : ''}
+                            </div>
+                        </div>`;
+            }).join('');
+
+            if (styleCat === 'all' && list.length > 12) {
+                const moreBtn = document.createElement('div');
+                moreBtn.style.cssText = 'grid-column:1/-1;text-align:center;padding-top:4px;';
+                moreBtn.innerHTML =
+                    `<button onclick="showAllStyles=!showAllStyles;renderStyles();" style="background:var(--bg2);border:none;padding:6px 20px;border-radius:16px;color:var(--ink-soft);font-size:12px;cursor:pointer;">${showAllStyles ? '📖 收起' : `📖 查看更多 (${list.length - 12}个)`}</button>`;
+                grid.appendChild(moreBtn);
+            }
+            updateStats();
+            updateBottomBar();
+        }
+
+        function updateStats() {
+            const all = allStyles();
+            const favCount = favorites.filter(id => all.some(s => s.id === id)).length;
+            const customCount = userStyles.length;
+            document.getElementById('favCount').textContent = favCount;
+            document.getElementById('customCount').textContent = customCount;
+            document.getElementById('totalCount').textContent = all.length;
+        }
+
+        function selectStyle(id) {
+            selectedStyle = (selectedStyle === id) ? null : id;
+            renderStyles();
+        }
+
+        function toggleFav(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('style_fav', JSON.stringify(favorites));
+            renderStyles();
+        }
+
+        function deleteStyle(id) {
+            if (!confirm('确定删除？')) return;
+            userStyles = userStyles.filter(s => s.id !== id);
+            localStorage.setItem('user_styles', JSON.stringify(userStyles));
+            delete styleImages[id];
+            localStorage.setItem('style_images', JSON.stringify(styleImages));
+            if (selectedStyle === id) selectedStyle = null;
+            renderStyles();
+            toast('已删除');
+        }
+
+        function resetStyle(id) {
+            if (!confirm('还原到初始状态？会丢失所有修改。')) return;
+            const idx = userStyles.findIndex(s => s.id === id);
+            if (idx === -1) return;
+            const item = userStyles[idx];
+            if (item._from) {
+                const preset = PRESET_STYLES.find(s => s.id === item._from);
+                if (preset) {
+                    userStyles.splice(idx, 1);
+                    localStorage.setItem('user_styles', JSON.stringify(userStyles));
+                    delete styleImages[id];
+                    localStorage.setItem('style_images', JSON.stringify(styleImages));
+                    if (selectedStyle === id) selectedStyle = null;
+                    toast('已还原为预设风格');
+                    renderStyles();
+                    return;
+                }
+            }
+            const newId = 'c' + Date.now();
+            const newStyle = {
+                id: newId,
+                name: item.name + '(已还原)',
+                cat: item.cat || '可爱系',
+                colors: item.colors || ['#FF6B6B', '#FFFFFF'],
+                radius: 16,
+                desc: item.desc || '我的自建风格',
+                css: ['圆角', '背景色', '颜色'],
+                script: `请用【${item.name}】风格设计页面，主色${item.colors?.[0] || '#FF6B6B'}，背景${item.colors?.[1] || '#FFFFFF'}。`
+            };
+            userStyles.splice(idx, 1);
+            userStyles.push(newStyle);
+            localStorage.setItem('user_styles', JSON.stringify(userStyles));
+            if (selectedStyle === id) selectedStyle = newId;
+            toast('已还原为新版本');
+            renderStyles();
+        }
+
+        function uploadStyleImg(id, input) {
+            if (!input.files || !input.files[0]) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const max = 1200;
+                    let w = img.width,
+                        h = img.height;
+                    if (w > max || h > max) {
+                        if (w > h) { h = h * max / w;
+                            w = max; } else { w = w * max / h;
+                            h = max; }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    styleImages[id] = dataUrl;
+                    localStorage.setItem('style_images', JSON.stringify(styleImages));
+                    renderStyles();
+                    toast('✅ 配图已上传');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+            input.value = '';
+        }
+
+        function randomStyle() {
+            const list = getFilteredStyles();
+            if (!list.length) { toast('当前分类没有风格'); return; }
+            const item = list[Math.floor(Math.random() * list.length)];
+            selectedStyle = item.id;
+            renderStyles();
+            setTimeout(() => {
+                const el = document.querySelector(`.style-card[onclick*="${item.id}"]`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            toast(`🎲 ${item.name}`);
+        }
+
+        function exportFavorites() {
+            const all = allStyles();
+            const favs = all.filter(s => favorites.includes(s.id));
+            if (!favs.length) { toast('还没有收藏'); return; }
+            const text = '🌟 我的收藏风格\n' + '═'.repeat(30) + '\n\n' +
+                favs.map((s, i) => `${i+1}. ${s.name}\n   ${s.desc}\n   话术：${s.script || '请用' + s.name + '风格设计'}`)
+                .join('\n\n');
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = '我的收藏风格.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+            toast('✅ 已导出');
+        }
+
+        // ============================================================
+        //  风格编辑弹窗（含自创分类）
+        // ============================================================
+        function openStyleEdit(id) {
+            const item = allStyles().find(s => s.id === id);
+            if (!item) return;
+
+            // 如果是预设风格，复制一份
+            if (PRESET_STYLES.some(s => s.id === id)) {
+                const existing = userStyles.find(s => s._from === id);
+                if (existing) {
+                    fillStyleModal(existing, true);
+                } else {
+                    const newId = getNextId();
+                    userStyles.push({
+                        id: newId,
+                        name: item.name + ' (我的)',
+                        cat: item.cat,
+                        colors: [...item.colors],
+                        radius: item.radius || 16,
+                        desc: item.desc || '',
+                        css: item.css || [],
+                        script: item.script || '',
+                        _from: id
+                    });
+                    localStorage.setItem('user_styles', JSON.stringify(userStyles));
+                    fillStyleModal(userStyles[userStyles.length - 1], true);
+                    toast('已复制为自建风格，可以编辑了');
+                }
+            } else {
+                fillStyleModal(item, false);
+            }
+            document.getElementById('modalMask').classList.add('show');
+        }
+
+        function fillStyleModal(item, isEdit) {
+            editingStyleId = item.id;
+            pendingImage = styleImages[item.id] || null;
+            document.getElementById('modalTitle').textContent = isEdit ? '✎ 编辑风格' : '✎ 添加风格';
+
+            const body = document.getElementById('modalBody');
+            const allCats = getStyleCats();
+            body.innerHTML = `
+                        <label>名称</label><input type="text" id="mName" value="${item.name}">
+                        <label>描述</label><input type="text" id="mDesc" value="${item.desc || ''}">
+                        <label>分类</label>
+                        <select id="mCat">
+                            ${allCats.map(c => `<option value="${c.key}"${c.key===item.cat?' selected':''}>${c.name}</option>`).join('')}
+                            <option value="__new">➕ 新建分类</option>
+                        </select>
+                        <div id="mNewCatArea" style="display:none;margin-top:4px;"><input type="text" id="mNewCat" placeholder="新分类名称"></div>
+                        <div style="display:flex;gap:8px;"><div style="flex:1;"><label>主色</label><input type="color" id="mColor1" value="${item.colors[0]||'#FF6B6B'}"></div><div style="flex:1;"><label>辅色</label><input type="color" id="mColor2" value="${item.colors[1]||'#FFF5F5'}"></div></div>
+                        <label>配图</label>
+                        <div class="upload-zone" id="mUploadZone" onclick="document.getElementById('mFileInput').click()">${pendingImage ? `<img src="${pendingImage}">` : '点击上传图片'}</div>
+                        <input type="file" id="mFileInput" accept="image/*" style="display:none">
+                    `;
+
+            // 新建分类逻辑
+            document.getElementById('mCat').onchange = function() {
+                document.getElementById('mNewCatArea').style.display = this.value === '__new' ? 'block' : 'none';
+            };
+
+            document.getElementById('mFileInput').onchange = function() {
+                if (!this.files[0]) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    pendingImage = e.target.result;
+                    document.getElementById('mUploadZone').innerHTML = `<img src="${e.target.result}">`;
+                };
+                reader.readAsDataURL(this.files[0]);
+                this.value = '';
+            };
+            document.getElementById('mUploadZone').onclick = function() { document.getElementById('mFileInput').click(); };
+
+            modalSaveCallback = function() {
+                const name = document.getElementById('mName').value.trim();
+                if (!name) { toast('给风格起个名字'); return; }
+                let cat = document.getElementById('mCat').value;
+                if (cat === '__new') {
+                    const newCat = document.getElementById('mNewCat').value.trim();
+                    if (!newCat) { toast('请输入分类名称'); return; }
+                    if (!userStyleCats.includes(newCat)) {
+                        userStyleCats.push(newCat);
+                        localStorage.setItem('user_style_cats', JSON.stringify(userStyleCats));
+                    }
+                    cat = newCat;
+                }
+                const desc = document.getElementById('mDesc').value.trim() || '我的自建风格';
+                const c1 = document.getElementById('mColor1').value;
+                const c2 = document.getElementById('mColor2').value;
+
+                if (editingStyleId) {
+                    const item2 = userStyles.find(s => s.id === editingStyleId);
+                    if (item2) {
+                        item2.name = name;
+                        item2.desc = desc;
+                        item2.cat = cat;
+                        item2.colors = [c1, c2];
+                        item2.script = `请用【${name}】风格设计页面，主色${c1}，背景${c2}，${desc}。`;
+                        if (pendingImage) { styleImages[editingStyleId] = pendingImage;
+                            localStorage.setItem('style_images', JSON.stringify(styleImages)); }
+                        localStorage.setItem('user_styles', JSON.stringify(userStyles));
+                        toast('✓ 已更新');
+                    }
+                } else {
+                    const newId = getNextId();
+                    userStyles.push({
+                        id: newId,
+                        name: name,
+                        cat: cat,
+                        colors: [c1, c2],
+                        radius: 16,
+                        desc: desc,
+                        css: ['圆角', '背景色', '颜色'],
+                        script: `请用【${name}】风格设计页面，主色${c1}，背景${c2}，${desc}。`,
+                    });
+                    if (pendingImage) { styleImages[newId] = pendingImage;
+                        localStorage.setItem('style_images', JSON.stringify(styleImages)); }
+                    localStorage.setItem('user_styles', JSON.stringify(userStyles));
+                    toast('✓ 已添加');
+                }
+                closeModal();
+                renderStyles();
+                updateBottomBar();
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('modalMask').classList.remove('show');
+            editingStyleId = null;
+            pendingImage = null;
+            modalSaveCallback = null;
+        }
+
+        document.getElementById('modalMask').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        function saveModal() {
+            if (modalSaveCallback) modalSaveCallback();
+        }
+
+        // ============================================================
+        //  色卡渲染（多选）
+        // ============================================================
+        function renderColorGroups() {
+            const container = document.getElementById('colorGroups');
+            container.innerHTML = Object.keys(COLOR_GROUPS).map(g =>
+                `<button class="cg-btn${g === currentColorGroup ? ' active' : ''}" onclick="switchColorGroup('${g}')">${g}</button>`
+            ).join('');
+            renderColorPalette();
+        }
+
+        function renderColorPalette() {
+            const container = document.getElementById('colorPalette');
+            const colors = COLOR_GROUPS[currentColorGroup] || [];
+            container.innerHTML = colors.map(c => {
+                const name = COLOR_NAMES[c] || c;
+                const active = selectedColors.includes(c);
+                return `<div class="color-dot${active ? ' active' : ''}" style="background:${c};" onclick="toggleColor('${c}','${name}')">
+                            <span class="dot-label">${name}</span>
+                            <span class="dot-check">✓</span>
+                        </div>`;
+            }).join('');
+            updateColorDisplay();
+        }
+
+        function switchColorGroup(group) {
+            currentColorGroup = group;
+            renderColorGroups();
+        }
+
+        function toggleColor(hex, name) {
+            const idx = selectedColors.indexOf(hex);
+            if (idx > -1) selectedColors.splice(idx, 1);
+            else selectedColors.push(hex);
+            renderColorPalette();
+            updateColorDisplay();
+            updateBottomBar();
+            if (selectedColors.length > 0) toast(`✓ 已选 ${selectedColors.length} 个颜色`);
+        }
+
+        function updateColorDisplay() {
+            const circle = document.getElementById('colorCircle');
+            const nameEl = document.getElementById('colorName');
+            const hexEl = document.getElementById('colorHex');
+            const mainColor = selectedColors.length > 0 ? selectedColors[0] : '#E07A5F';
+            circle.style.background = mainColor;
+            const names = selectedColors.map(c => COLOR_NAMES[c.toLowerCase()] || c);
+            nameEl.textContent = names.join('、') || '未选择';
+            hexEl.textContent = selectedColors.join(' ') || '#E07A5F';
+        }
+
+        ['sliderR', 'sliderG', 'sliderB'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const r = parseInt(document.getElementById('sliderR').value);
+                const g = parseInt(document.getElementById('sliderG').value);
+                const b = parseInt(document.getElementById('sliderB').value);
+                document.getElementById('valR').textContent = r;
+                document.getElementById('valG').textContent = g;
+                document.getElementById('valB').textContent = b;
+                const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+                if (selectedColors.length > 0) selectedColors[0] = hex;
+                else selectedColors = [hex];
+                updateColorDisplay();
+                updateBottomBar();
+            });
+        });
+
+        document.getElementById('saveColorBtn').addEventListener('click', function() {
+            const name = document.getElementById('saveColorName').value.trim() || '我的配色';
+            if (selectedColors.length === 0) { toast('请先选一个颜色'); return; }
+            const newId = getNextId();
+            userStyles.push({
+                id: newId,
+                name: name,
+                cat: '可爱系',
+                colors: selectedColors.slice(0, 3),
+                radius: 16,
+                desc: `配色：${selectedColors.join('、')}`,
+                css: ['圆角', '背景色', '颜色'],
+                script: `请用【${name}】风格设计页面，主色${selectedColors[0]}，${selectedColors.length > 1 ? '辅色' + selectedColors.slice(1).join('、') : ''}，${name}风格。`,
+            });
+            localStorage.setItem('user_styles', JSON.stringify(userStyles));
+            document.getElementById('saveColorName').value = '';
+            toast('✓ 已保存为风格');
+            renderStyles();
+        });
+
+        // ============================================================
+        //  形状渲染（多选 + 自添加）
+        // ============================================================
+        function getFilteredShapes() {
+            let list = allShapes();
+            const shapeCatMap = {};
+            SHAPE_DATA.forEach(s => shapeCatMap[s.id] = s.cat || '基础');
+            userShapes.forEach(s => shapeCatMap[s.id] = s.cat || '基础');
+            if (shapeCat !== 'all') {
+                list = list.filter(s => {
+                    const cat = shapeCatMap[s.id] || '基础';
+                    return cat === shapeCat;
+                });
+            }
+            if (shapeSearch) {
+                const k = shapeSearch.toLowerCase();
+                list = list.filter(s => s.name.includes(k) || s.use.includes(k));
+            }
+            return list;
+        }
+
+        function renderShapes() {
+            const grid = document.getElementById('shapeGrid');
+            const list = getFilteredShapes();
+            document.getElementById('shapeCount').textContent = list.length;
+            document.getElementById('shapeSelectedCount').textContent = selectedShapes.length;
+
+            if (!list.length) {
+                grid.innerHTML = '<div class="empty">🔷 没有找到形状<br>点「添加形状」创建你自己的</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(item => {
+                const isSelected = selectedShapes.includes(item.id);
+                const isCustom = String(item.id).startsWith('uc');
+                const cat = item.cat || '基础';
+                return `<div class="card shape-card${isSelected ? ' selected' : ''}" onclick="toggleShape('${item.id}')">
+                            <span class="shape-check">✓</span>
+                            <div class="shape-preview">
+                                <div class="shape-el" style="width:50px;height:50px;background:var(--accent-deep);${item.css}"></div>
+                            </div>
+                            <div class="shape-name">${item.icon || '◇'} ${item.name} ${isCustom ? '✨' : ''}</div>
+                            <div class="shape-use">${item.use || ''}</div>
+                            <div class="shape-css">${item.css}</div>
+                        </div>`;
+            }).join('');
+        }
+
+        function toggleShape(id) {
+            const idx = selectedShapes.indexOf(id);
+            if (idx > -1) selectedShapes.splice(idx, 1);
+            else selectedShapes.push(id);
+            localStorage.setItem('selected_shapes', JSON.stringify(selectedShapes));
+            renderShapes();
+            updateBottomBar();
+            if (selectedShapes.length > 0) toast(`✓ 已选 ${selectedShapes.length} 种形状`);
+        }
+
+        function randomShape() {
+            const list = getFilteredShapes();
+            if (!list.length) { toast('没有形状'); return; }
+            const item = list[Math.floor(Math.random() * list.length)];
+            if (!selectedShapes.includes(item.id)) selectedShapes.push(item.id);
+            else selectedShapes = [item.id];
+            localStorage.setItem('selected_shapes', JSON.stringify(selectedShapes));
+            renderShapes();
+            updateBottomBar();
+            toast(`🎲 ${item.name}`);
+        }
+
+        function clearShapes() {
+            selectedShapes = [];
+            localStorage.setItem('selected_shapes', JSON.stringify(selectedShapes));
+            renderShapes();
+            updateBottomBar();
+            toast('已清空');
+        }
+
+        // ============================================================
+        //  形状自添加
+        // ============================================================
+        function openShapeAdd() {
+            editingShapeId = null;
+            document.getElementById('shapeModalTitle').textContent = '🔷 添加我的形状';
+            const body = document.getElementById('shapeModalBody');
+            const catOpts = getShapeCats().filter(c => c.key !== 'all');
+            body.innerHTML = `
+                        <label>形状名称 *</label><input type="text" id="shName" placeholder="如：我的星星">
+                        <label>图标（可选）</label><input type="text" id="shIcon" placeholder="如：✦">
+                        <label>CSS代码 *</label><textarea id="shCss" placeholder="如：clip-path: polygon(...)"></textarea>
+                        <label>用途</label><input type="text" id="shUse" placeholder="如：个人品牌装饰">
+                        <label>分类</label>
+                        <select id="shCat">
+                            ${catOpts.map(c => `<option value="${c.key}">${c.name}</option>`).join('')}
+                            <option value="__new">➕ 新建分类</option>
+                        </select>
+                        <div id="shNewCatArea" style="display:none;margin-top:4px;"><input type="text" id="shNewCat" placeholder="新分类名称"></div>
+                    `;
+            document.getElementById('shCat').onchange = function() {
+                document.getElementById('shNewCatArea').style.display = this.value === '__new' ? 'block' : 'none';
+            };
+            document.getElementById('shapeModalMask').classList.add('show');
+        }
+
+        function closeShapeModal() {
+            document.getElementById('shapeModalMask').classList.remove('show');
+            editingShapeId = null;
+        }
+
+        document.getElementById('shapeModalMask').addEventListener('click', function(e) {
+            if (e.target === this) closeShapeModal();
+        });
+
+        function saveShape() {
+            const name = document.getElementById('shName').value.trim();
+            const css = document.getElementById('shCss').value.trim();
+            if (!name || !css) { toast('名称和CSS代码必填'); return; }
+            let cat = document.getElementById('shCat').value;
+            if (cat === '__new') {
+                const newCat = document.getElementById('shNewCat').value.trim();
+                if (!newCat) { toast('请输入分类名称'); return; }
+                if (!userShapeCats.includes(newCat)) {
+                    userShapeCats.push(newCat);
+                    localStorage.setItem('user_shape_cats', JSON.stringify(userShapeCats));
+                }
+                cat = newCat;
+            }
+            const newId = 'uc' + Date.now();
+            userShapes.push({
+                id: newId,
+                name: name,
+                icon: document.getElementById('shIcon').value.trim() || '◇',
+                css: css,
+                use: document.getElementById('shUse').value.trim() || '',
+                cat: cat
+            });
+            localStorage.setItem('user_shapes', JSON.stringify(userShapes));
+            closeShapeModal();
+            renderShapes();
+            toast('✅ 形状已添加');
+        }
+
+        // ============================================================
+        //  CSS实验室
+        // ============================================================
+        const CSS_SHAPES = [
+            { key: 'circle', label: '● 圆形', css: 'border-radius: 50%;' },
+            { key: 'square', label: '■ 方形', css: 'border-radius: 0;' },
+            { key: 'rounded', label: '▣ 圆角方形', css: 'border-radius: 16px;' },
+            { key: 'triangle', label: '▲ 三角形', css: 'clip-path: polygon(50% 0%, 0% 100%, 100% 100%);' },
+            { key: 'hexagon', label: '⬡ 六边形', css: 'clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);' },
+            { key: 'star', label: '★ 星形', css: 'clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);' },
+            { key: 'heart', label: '♥ 心形', css: 'clip-path: path("M50 90 C20 65 0 45 0 25 A25 25 0 0 1 50 10 A25 25 0 0 1 100 25 C100 45 80 65 50 90 Z");' },
+        ];
+
+        const CSS_PRESETS = [
+            { label: '📇 卡片', vals: { radius: 16, shadow: 8, color: '#E07A5F', fontSize: 16, padding: 20, border: 1 } },
+            { label: '🔘 按钮', vals: { radius: 24, shadow: 4, color: '#E07A5F', fontSize: 16, padding: 12, border: 0 } },
+            { label: '👤 头像', vals: { radius: 50, shadow: 0, color: '#E07A5F', fontSize: 14, padding: 4, border: 2 } },
+            { label: '📝 输入框', vals: { radius: 8, shadow: 0, color: '#ffffff', fontSize: 14, padding: 10, border: 1 } },
+            { label: '🏷️ 标签', vals: { radius: 20, shadow: 0, color: '#E07A5F', fontSize: 12, padding: 4, border: 0 } },
+        ];
+
+        function renderCssShapeBtns() {
+            const container = document.getElementById('cssShapeBtns');
+            container.innerHTML = CSS_SHAPES.map(s =>
+                `<button class="${s.key === cssShape ? 'active' : ''}" onclick="cssShape='${s.key}';updateCssLab();">${s.label}</button>`
+            ).join('');
+        }
+
+        function renderCssPresetBtns() {
+            const container = document.getElementById('cssPresetBtns');
+            container.innerHTML = CSS_PRESETS.map(p =>
+                `<button onclick="applyCssPreset(${JSON.stringify(p.vals).replace(/"/g,"'")})">${p.label}</button>`
+            ).join('');
+        }
+
+        function applyCssPreset(vals) {
+            cssState.radius = vals.radius || 16;
+            cssState.shadow = vals.shadow || 8;
+            cssState.color = vals.color || '#E07A5F';
+            cssState.fontSize = vals.fontSize || 16;
+            cssState.padding = vals.padding || 16;
+            cssState.border = vals.border || 1;
+            document.getElementById('cssRadius').value = cssState.radius;
+            document.getElementById('cssRadiusVal').textContent = cssState.radius + 'px';
+            document.getElementById('cssShadow').value = cssState.shadow;
+            document.getElementById('cssShadowVal').textContent = cssState.shadow + 'px';
+            document.getElementById('cssColor').value = cssState.color;
+            document.getElementById('cssFontSize').value = cssState.fontSize;
+            document.getElementById('cssFontSizeVal').textContent = cssState.fontSize + 'px';
+            document.getElementById('cssPadding').value = cssState.padding;
+            document.getElementById('cssPaddingVal').textContent = cssState.padding + 'px';
+            document.getElementById('cssBorder').value = cssState.border;
+            document.getElementById('cssBorderVal').textContent = cssState.border + 'px';
+            updateCssLab();
+        }
+
+        function updateCssLab() {
+            const box = document.getElementById('cssDemoBox');
+            const text = document.getElementById('cssDemoText');
+
+            const shape = CSS_SHAPES.find(s => s.key === cssShape);
+            let shapeCss = shape ? shape.css : 'border-radius: 16px;';
+            if (cssShape === 'rounded') {
+                shapeCss = `border-radius: ${cssState.radius}px;`;
+            }
+            if (cssShape === 'circle') {
+                shapeCss = 'border-radius: 50%;';
+            }
+
+            box.style.cssText =
+                `${shapeCss} box-shadow: 0 ${cssState.shadow * 0.5}px ${cssState.shadow * 2}px rgba(0,0,0,0.08); background: ${cssState.color}; padding: ${cssState.padding}px; border: ${cssState.border}px solid var(--line); width: 120px; height: 80px; transition: all .3s ease; margin: 0 auto;`;
+
+            text.style.fontSize = cssState.fontSize + 'px';
+            text.style.color = cssState.color;
+            text.textContent =
+                `圆角${cssState.radius}px · 阴影${cssState.shadow}px · 字号${cssState.fontSize}px · 边框${cssState.border}px`;
+
+            const code = document.getElementById('cssCodeOutput');
+            code.textContent =
+                `border-radius: ${cssState.radius}px;\nbox-shadow: 0 ${cssState.shadow * 0.5}px ${cssState.shadow * 2}px rgba(0,0,0,0.08);\nbackground: ${cssState.color};\npadding: ${cssState.padding}px;\nfont-size: ${cssState.fontSize}px;\nborder: ${cssState.border}px solid var(--line);`;
+        }
+
+        // CSS实验室控件绑定
+        document.getElementById('cssRadius').addEventListener('input', function() {
+            cssState.radius = parseInt(this.value);
+            document.getElementById('cssRadiusVal').textContent = cssState.radius + 'px';
+            updateCssLab();
+        });
+        document.getElementById('cssShadow').addEventListener('input', function() {
+            cssState.shadow = parseInt(this.value);
+            document.getElementById('cssShadowVal').textContent = cssState.shadow + 'px';
+            updateCssLab();
+        });
+        document.getElementById('cssColor').addEventListener('input', function() {
+            cssState.color = this.value;
+            updateCssLab();
+        });
+        document.getElementById('cssFontSize').addEventListener('input', function() {
+            cssState.fontSize = parseInt(this.value);
+            document.getElementById('cssFontSizeVal').textContent = cssState.fontSize + 'px';
+            updateCssLab();
+        });
+        document.getElementById('cssPadding').addEventListener('input', function() {
+            cssState.padding = parseInt(this.value);
+            document.getElementById('cssPaddingVal').textContent = cssState.padding + 'px';
+            updateCssLab();
+        });
+        document.getElementById('cssBorder').addEventListener('input', function() {
+            cssState.border = parseInt(this.value);
+            document.getElementById('cssBorderVal').textContent = cssState.border + 'px';
+            updateCssLab();
+        });
+
+        function copyCssCode() {
+            const code = document.getElementById('cssCodeOutput').textContent;
+            copyText(code);
+        }
+
+        // ============================================================
+        //  急救手册（含自添加 + 自创分类）
+        // ============================================================
+        function renderFirstaid() {
+            const grid = document.getElementById('firstaidGrid');
+            let list = allFirstaid();
+            const allCats = getFirstaidCats();
+            if (firstaidCat !== 'all') list = list.filter(x => x.cat === firstaidCat);
+            if (firstaidSearch) {
+                const k = firstaidSearch.toLowerCase();
+                list = list.filter(x => x.name.includes(k) || x.symptom.includes(k) || x.solution.includes(k));
+            }
+            document.getElementById('firstaidCount').textContent = list.length;
+
+            if (!list.length) {
+                grid.innerHTML = '<div class="empty">🩹 还没有急救记录<br>点「添加急救」创建你的翻车记录</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(item => {
+                const isCustom = String(item.id).startsWith('c');
+                return `<div class="card firstaid-card">
+                            <div class="f-title"><span class="f-icon">❌</span>${item.name}<span class="fbadge">${item.cat}</span>${isCustom ? ' ✨' : ''}</div>
+                            <div class="f-symptom">📍 ${item.symptom}</div>
+                            <div class="f-solution">💊 ${item.solution}</div>
+                            <div class="f-script"><code>📋 ${item.script}</code></div>
+                            <div class="factions">
+                                <button class="copy-fix" onclick="copyText('${item.script.replace(/'/g, "\\'")}')">📋 复制话术</button>
+                                ${isCustom ? `<button onclick="editFirstaid('${item.id}')">✎</button><button onclick="deleteFirstaid('${item.id}')">✕</button>` : ''}
+                            </div>
+                        </div>`;
+            }).join('');
+        }
+
+        function deleteFirstaid(id) {
+            if (!confirm('确定删除？')) return;
+            userFirstaid = userFirstaid.filter(s => s.id !== id);
+            localStorage.setItem('user_firstaid', JSON.stringify(userFirstaid));
+            renderFirstaid();
+            toast('已删除');
+        }
+
+        function editFirstaid(id) {
+            const item = userFirstaid.find(s => s.id === id);
+            if (!item) return;
+            editingFirstaidId = id;
+            document.getElementById('firstaidModalTitle').textContent = '✎ 编辑急救记录';
+            const body = document.getElementById('firstaidModalBody');
+            const allCats = getFirstaidCats();
+            body.innerHTML = `
+                        <label>错误名称</label><input type="text" id="faName" value="${item.name}">
+                        <label>症状描述</label><textarea id="faSymptom">${item.symptom}</textarea>
+                        <label>解决方案</label><textarea id="faSolution">${item.solution}</textarea>
+                        <label>给AI的话术</label><textarea id="faScript">${item.script}</textarea>
+                        <label>分类</label>
+                        <select id="faCat">
+                            ${allCats.filter(c=>c.key!=='all').map(c => `<option value="${c.key}"${c.key===item.cat?' selected':''}>${c.name}</option>`).join('')}
+                            <option value="__new">➕ 新建分类</option>
+                        </select>
+                        <div id="faNewCatArea" style="display:none;margin-top:4px;"><input type="text" id="faNewCat" placeholder="新分类名称"></div>
+                    `;
+            document.getElementById('faCat').onchange = function() {
+                document.getElementById('faNewCatArea').style.display = this.value === '__new' ? 'block' : 'none';
+            };
+            document.getElementById('firstaidModalMask').classList.add('show');
+        }
+
+        function openFirstaidAdd() {
+            editingFirstaidId = null;
+            document.getElementById('firstaidModalTitle').textContent = '🩹 添加急救记录';
+            const body = document.getElementById('firstaidModalBody');
+            const allCats = getFirstaidCats();
+            body.innerHTML = `
+                        <label>错误名称 *</label><input type="text" id="faName" placeholder="如：底部被挡住">
+                        <label>症状描述</label><textarea id="faSymptom" placeholder="描述问题的表现"></textarea>
+                        <label>解决方案</label><textarea id="faSolution" placeholder="怎么解决"></textarea>
+                        <label>给AI的话术</label><textarea id="faScript" placeholder="复制这句话去问AI"></textarea>
+                        <label>分类</label>
+                        <select id="faCat">
+                            ${allCats.filter(c=>c.key!=='all').map(c => `<option value="${c.key}">${c.name}</option>`).join('')}
+                            <option value="__new">➕ 新建分类</option>
+                        </select>
+                        <div id="faNewCatArea" style="display:none;margin-top:4px;"><input type="text" id="faNewCat" placeholder="新分类名称"></div>
+                    `;
+            document.getElementById('faCat').onchange = function() {
+                document.getElementById('faNewCatArea').style.display = this.value === '__new' ? 'block' : 'none';
+            };
+            document.getElementById('firstaidModalMask').classList.add('show');
+        }
+
+        function closeFirstaidModal() {
+            document.getElementById('firstaidModalMask').classList.remove('show');
+            editingFirstaidId = null;
+        }
+
+        document.getElementById('firstaidModalMask').addEventListener('click', function(e) {
+            if (e.target === this) closeFirstaidModal();
+        });
+
+        function saveFirstaid() {
+            const name = document.getElementById('faName').value.trim();
+            const symptom = document.getElementById('faSymptom').value.trim();
+            const solution = document.getElementById('faSolution').value.trim();
+            const script = document.getElementById('faScript').value.trim();
+            let cat = document.getElementById('faCat').value;
+            if (!name || !script) { toast('名称和话术必填'); return; }
+            if (cat === '__new') {
+                const newCat = document.getElementById('faNewCat').value.trim();
+                if (!newCat) { toast('请输入分类名称'); return; }
+                if (!userFirstaidCats.includes(newCat)) {
+                    userFirstaidCats.push(newCat);
+                    localStorage.setItem('user_firstaid_cats', JSON.stringify(userFirstaidCats));
+                }
+                cat = newCat;
+            }
+            if (editingFirstaidId) {
+                const item = userFirstaid.find(s => s.id === editingFirstaidId);
+                if (item) {
+                    item.name = name;
+                    item.symptom = symptom || '无描述';
+                    item.solution = solution || '无';
+                    item.script = script;
+                    item.cat = cat;
+                    localStorage.setItem('user_firstaid', JSON.stringify(userFirstaid));
+                    toast('✓ 已更新');
+                }
+            } else {
+                userFirstaid.push({ id: 'c' + Date.now(), name, symptom: symptom || '无描述', solution: solution || '无',
+                    script, cat });
+                localStorage.setItem('user_firstaid', JSON.stringify(userFirstaid));
+                toast('✓ 已添加');
+            }
+            closeFirstaidModal();
+            renderFirstaid();
+        }
+
+        // ============================================================
+        //  子分类栏初始化
+        // ============================================================
+        function initStyleSubTabs() {
+            const container = document.getElementById('styleSubTabs');
+            const allCats = [
+                { key: 'all', name: '✧ 全部' },
+                { key: 'favorite', name: '⭐ 收藏' },
+                { key: 'custom', name: '📝 我的风格' },
+                ...getStyleCats()
+            ];
+            container.innerHTML = allCats.map(c =>
+                `<button class="sub-btn${c.key === styleCat ? ' active' : ''}" onclick="styleCat='${c.key}';showAllStyles=false;initStyleSubTabs();renderStyles();">${c.name}</button>`
+            ).join('');
+        }
+
+        function initShapeSubTabs() {
+            const container = document.getElementById('shapeSubTabs');
+            const allCats = getShapeCats();
+            container.innerHTML = allCats.map(c =>
+                `<button class="sub-btn${c.key === shapeCat ? ' active' : ''}" onclick="shapeCat='${c.key}';initShapeSubTabs();renderShapes();">${c.name}</button>`
+            ).join('');
+        }
+
+        function initFirstaidSubTabs() {
+            const container = document.getElementById('firstaidSubTabs');
+            const allCats = getFirstaidCats();
+            container.innerHTML = allCats.map(c =>
+                `<button class="sub-btn${c.key === firstaidCat ? ' active' : ''}" onclick="firstaidCat='${c.key}';initFirstaidSubTabs();renderFirstaid();">${c.name}</button>`
+            ).join('');
+        }
+
+        // ============================================================
+        //  搜索事件
+        // ============================================================
+        document.getElementById('styleSearch').addEventListener('input', function() {
+            styleSearch = this.value.trim();
+            renderStyles();
+        });
+        document.getElementById('shapeSearch').addEventListener('input', function() {
+            shapeSearch = this.value.trim();
+            renderShapes();
+        });
+        document.getElementById('firstaidSearch').addEventListener('input', function() {
+            firstaidSearch = this.value.trim();
+            renderFirstaid();
+        });
+
+        // ============================================================
+        //  底部指令栏
+        // ============================================================
+        function updateBottomBar() {
+            const status = document.getElementById('bottomStatus');
+            const cmd = document.getElementById('cmdText');
+            const style = allStyles().find(s => s.id === selectedStyle);
+            const colorNames = selectedColors.map(c => COLOR_NAMES[c.toLowerCase()] || c);
+            const colorDisplay = colorNames.length > 0 ? colorNames.join('、') : '未选';
+            const shapeNames = selectedShapes.map(id => {
+                const s = allShapes().find(sh => sh.id === id);
+                return s ? s.name : '';
+            }).filter(Boolean);
+            const shapeDisplay = shapeNames.length > 0 ? ' + 🔷 ' + shapeNames.join('、') : '';
+
+            if (style && selectedColors.length > 0) {
+                const script = style.script ||
+                    `请用【${style.name}】风格设计页面，主色${selectedColors[0]}，${selectedColors.length > 1 ? '辅色' + selectedColors.slice(1).join('、') : ''}，${style.desc || ''}。`;
+                status.innerHTML =
+                    `<strong>✦ ${style.name}</strong> + <strong>● ${colorDisplay}</strong>${shapeDisplay}`;
+                cmd.textContent = script;
+            } else if (style) {
+                status.innerHTML = `<strong>✦ ${style.name}</strong> <span style="color:var(--ink-soft);">⚠️ 去色卡选颜色</span>`;
+                cmd.textContent = '👆 去「色卡」选颜色';
+            } else if (selectedColors.length > 0) {
+                status.innerHTML =
+                    `<span style="color:var(--ink-soft);">⚠️ 去风格选风格</span> + <strong>● ${colorDisplay}</strong>${shapeDisplay}`;
+                cmd.textContent = '👆 去「风格」Tab点一个卡片';
+            } else if (shapeNames.length > 0) {
+                status.innerHTML = `<span style="color:var(--ink-soft);">⚠️ 选风格+颜色</span> + 🔷 ${shapeNames.join('、')}`;
+                cmd.textContent = '👆 去「风格」选风格，去「色卡」选颜色';
+            } else {
+                status.innerHTML = `<span style="color:var(--ink-soft);">✦ 选风格 + 选颜色 → 自动生成话术</span>`;
+                cmd.textContent = '选好风格和颜色后，这里会自动生成话术 ✨';
+            }
+        }
+
+        document.getElementById('bottomStatus').addEventListener('click', function() {
+            const style = allStyles().find(s => s.id === selectedStyle);
+            if (!style) { toast('请先选一个风格'); return; }
+            const allColors = Object.values(COLOR_GROUPS).flat();
+            let idx = allColors.indexOf(selectedColors[0] || '#E07A5F');
+            if (idx === -1) idx = 0;
+            idx = (idx + 1) % allColors.length;
+            const hex = allColors[idx];
+            toggleColor(hex, COLOR_NAMES[hex] || hex);
+        });
+
+        document.getElementById('copyCmdBtn').addEventListener('click', function() {
+            const text = document.getElementById('cmdText').textContent;
+            if (text.includes('选好') || text.includes('👆') || text.includes('⚠️')) {
+                toast('请先选好风格和颜色！');
+                return;
+            }
+            copyText(text);
+            this.textContent = '✓ 已复制';
+            this.classList.add('copied');
+            setTimeout(() => {
+                this.textContent = '📋 复制';
+                this.classList.remove('copied');
+            }, 2000);
+        });
+
+        // ============================================================
+        //  悬浮按钮
+        // ============================================================
+        document.getElementById('fabBtn').addEventListener('click', function() {
+            if (currentTab === 'style') {
+                editingStyleId = null;
+                pendingImage = null;
+                document.getElementById('modalTitle').textContent = '✎ 添加风格';
+                const body = document.getElementById('modalBody');
+                const allCats = getStyleCats();
+                body.innerHTML = `
+                            <label>名称</label><input type="text" id="mName" placeholder="如：我的珊瑚粉风">
+                            <label>描述</label><input type="text" id="mDesc" placeholder="如：温暖治愈的粉色系">
+                            <label>分类</label>
+                            <select id="mCat">
+                                ${allCats.map(c => `<option value="${c.key}">${c.name}</option>`).join('')}
+                                <option value="__new">➕ 新建分类</option>
+                            </select>
+                            <div id="mNewCatArea" style="display:none;margin-top:4px;"><input type="text" id="mNewCat" placeholder="新分类名称"></div>
+                            <div style="display:flex;gap:8px;"><div style="flex:1;"><label>主色</label><input type="color" id="mColor1" value="#FF6B6B"></div><div style="flex:1;"><label>辅色</label><input type="color" id="mColor2" value="#FFF5F5"></div></div>
+                            <label>配图</label>
+                            <div class="upload-zone" id="mUploadZone" onclick="document.getElementById('mFileInput').click()">点击上传图片</div>
+                            <input type="file" id="mFileInput" accept="image/*" style="display:none">
+                        `;
+                document.getElementById('mCat').onchange = function() {
+                    document.getElementById('mNewCatArea').style.display = this.value === '__new' ? 'block' : 'none';
+                };
+                document.getElementById('mFileInput').onchange = function() {
+                    if (!this.files[0]) return;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        pendingImage = e.target.result;
+                        document.getElementById('mUploadZone').innerHTML = `<img src="${e.target.result}">`;
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                    this.value = '';
+                };
+                document.getElementById('mUploadZone').onclick = function() { document.getElementById('mFileInput')
+                        .click(); };
+                modalSaveCallback = function() {
+                    const name = document.getElementById('mName').value.trim();
+                    if (!name) { toast('给风格起个名字'); return; }
+                    let cat = document.getElementById('mCat').value;
+                    if (cat === '__new') {
+                        const newCat = document.getElementById('mNewCat').value.trim();
+                        if (!newCat) { toast('请输入分类名称'); return; }
+                        if (!userStyleCats.includes(newCat)) {
+                            userStyleCats.push(newCat);
+                            localStorage.setItem('user_style_cats', JSON.stringify(userStyleCats));
+                        }
+                        cat = newCat;
+                    }
+                    const desc = document.getElementById('mDesc').value.trim() || '我的自建风格';
+                    const c1 = document.getElementById('mColor1').value;
+                    const c2 = document.getElementById('mColor2').value;
+                    const newId = getNextId();
+                    userStyles.push({
+                        id: newId,
+                        name: name,
+                        cat: cat,
+                        colors: [c1, c2],
+                        radius: 16,
+                        desc: desc,
+                        css: ['圆角', '背景色', '颜色'],
+                        script: `请用【${name}】风格设计页面，主色${c1}，背景${c2}，${desc}。`,
+                    });
+                    if (pendingImage) { styleImages[newId] = pendingImage;
+                        localStorage.setItem('style_images', JSON.stringify(styleImages)); }
+                    localStorage.setItem('user_styles', JSON.stringify(userStyles));
+                    toast('✓ 已添加');
+                    closeModal();
+                    renderStyles();
+                    updateBottomBar();
+                };
+                document.getElementById('modalMask').classList.add('show');
+            } else if (currentTab === 'firstaid') {
+                openFirstaidAdd();
+            } else if (currentTab === 'shape') {
+                openShapeAdd();
+            }
+        });
+
+        // ============================================================
+        //  初始化
+        // ============================================================
+        function init() {
+            initTheme();
+            initStyleSubTabs();
+            initShapeSubTabs();
+            initFirstaidSubTabs();
+            renderCssShapeBtns();
+            renderCssPresetBtns();
+            renderStyles();
+            renderColorGroups();
+            updateColorDisplay();
+            renderShapes();
+            renderFirstaid();
+            updateCssLab();
+            updateBottomBar();
+
+            const savedStyle = localStorage.getItem('selected_style');
+            if (savedStyle && allStyles().some(s => s.id === savedStyle)) {
+                selectedStyle = savedStyle;
+                renderStyles();
+            }
+
+            console.log('✦ 风格图鉴 · 完整版已加载 ✦');
+            console.log(`📚 共 ${PRESET_STYLES.length} 种预设风格 + ${userStyles.length} 种自建风格`);
+            console.log(`🔷 共 ${SHAPE_DATA.length} 种预设形状 + ${userShapes.length} 种自建形状`);
+            console.log(`🩹 共 ${PRESET_FIRSTAID.length} 条预设急救 + ${userFirstaid.length} 条自建急救`);
+            console.log('💡 所有功能：色卡多选 · 形状多选 · 自添加 · 自创分类 · 预设一键复制编辑！');
+        }
+
+        document.addEventListener('click', function() {
+            if (selectedStyle) localStorage.setItem('selected_style', selectedStyle);
+        });
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
